@@ -36,24 +36,24 @@ body {
   }
 
   .dark {
-    --background: 200 20% 12%;
-    --foreground: 200 10% 90%;
-    --card: 200 15% 18%;
-    --card-foreground: 200 10% 90%;
-    --popover: 200 15% 18%;
-    --popover-foreground: 200 10% 90%;
+    --background: 215 30% 15%; /* Soft Dark Slate Blue */
+    --foreground: 215 15% 88%;
+    --card: 215 28% 20%;
+    --card-foreground: 215 15% 88%;
+    --popover: 215 28% 20%;
+    --popover-foreground: 215 15% 88%;
     --primary: 25 80% 60%;
     --primary-foreground: 25 10% 10%;
-    --secondary: 200 15% 25%;
-    --secondary-foreground: 200 10% 90%;
-    --muted: 200 15% 25%;
-    --muted-foreground: 200 10% 70%;
+    --secondary: 215 20% 25%;
+    --secondary-foreground: 215 15% 88%;
+    --muted: 215 20% 25%;
+    --muted-foreground: 215 15% 70%;
     --accent: 25 70% 65%;
     --accent-foreground: 25 10% 10%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 200 15% 30%;
-    --input: 200 15% 30%;
+    --border: 215 20% 30%;
+    --input: 215 20% 30%;
     --ring: 25 80% 60%;
     --chart-1: 25 70% 50%;
     --chart-2: 15 60% 45%;
