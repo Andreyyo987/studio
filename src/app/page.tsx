@@ -90,7 +90,7 @@ export default function SiteProfessorSergio() {
 
 
       {/* Hero Section */}
-      <main className="py-12 px-4 sm:px-6 lg:px-8">
+      <main className="py-12 px-4 sm:px-6 lg:px-8 space-y-12">
         <section className="text-center py-16 sm:py-24 px-6 bg-card rounded-2xl shadow-lg">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-4xl sm:text-6xl font-extrabold text-card-foreground mb-4 leading-tight">
@@ -109,7 +109,7 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* Sobre Mim */}
-        <section id="sobre" className="py-20 px-6 bg-card mt-12 rounded-2xl shadow-lg">
+        <section id="sobre" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
           <div className="max-w-3xl mx-auto text-center">
             <h3 className="text-3xl font-bold text-card-foreground mb-6">Sobre o Método</h3>
             <div className="text-lg text-muted-foreground space-y-4 text-left sm:text-center">
@@ -124,7 +124,7 @@ export default function SiteProfessorSergio() {
         </section>
         
         {/* Planos */}
-        <section id="planos" className="py-20 px-6 bg-card mt-12 rounded-2xl shadow-lg">
+        <section id="planos" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-3xl font-bold text-card-foreground mb-12">Um Plano Simples e Completo</h3>
             <div className="bg-secondary rounded-2xl border border-border shadow-xl p-10 transform hover:-translate-y-2 transition-transform duration-300 max-w-md mx-auto">
@@ -148,7 +148,7 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* Depoimentos */}
-        <section id="depoimentos" className="py-20 px-6 bg-card mt-12 rounded-2xl shadow-lg">
+        <section id="depoimentos" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
             <div className="max-w-5xl mx-auto text-center">
                 <h3 className="text-3xl font-bold text-card-foreground mb-12">O Que Meus Alunos Dizem</h3>
                 <div className="grid md:grid-cols-3 gap-8">
@@ -166,7 +166,7 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="py-20 px-6 bg-card mt-12 rounded-2xl shadow-lg">
+        <section id="faq" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
             <div className="max-w-3xl mx-auto">
                 <h3 className="text-3xl font-bold text-center text-card-foreground mb-12">Perguntas Frequentes</h3>
                 <Accordion type="single" collapsible className="w-full space-y-4">
