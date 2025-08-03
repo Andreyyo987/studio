@@ -15,16 +15,16 @@ export default function SiteProfessorSergio() {
 
   if (showPayment) {
     return (
-      <div className="min-h-screen bg-gray-100 flex flex-col items-center justify-center p-6 text-gray-800 font-body">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 text-center">
-            <h2 className="text-3xl font-bold mb-4 text-gray-800">Pagamento do Curso</h2>
-            <p className="mb-6 text-gray-600">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-foreground font-body">
+        <div className="w-full max-w-md bg-card rounded-2xl shadow-2xl p-8 text-center">
+            <h2 className="text-3xl font-bold mb-4 text-primary-foreground">Pagamento do Curso</h2>
+            <p className="mb-6 text-muted-foreground">
             Para começar seu curso, faça o pagamento via Pix usando a chave abaixo:
             </p>
 
-            <div className="bg-gray-50 rounded-lg p-6 mb-6">
-                <p className="text-sm text-gray-500">Chave Pix (E-mail)</p>
-                <p className="text-xl font-semibold break-all text-gray-900 mt-1">
+            <div className="bg-secondary rounded-lg p-6 mb-6">
+                <p className="text-sm text-muted-foreground">Chave Pix (E-mail)</p>
+                <p className="text-xl font-semibold break-all text-primary-foreground mt-1">
                     sergioschumacher.1604@gmail.com
                 </p>
             </div>
@@ -37,7 +37,7 @@ export default function SiteProfessorSergio() {
             </Button>
 
             <button
-                className="mt-6 text-gray-600 hover:text-gray-800 transition-colors"
+                className="mt-6 text-muted-foreground hover:text-foreground transition-colors"
                 onClick={() => setShowPayment(false)}
             >
                 Voltar para página principal
@@ -54,17 +54,17 @@ export default function SiteProfessorSergio() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 text-gray-800 font-body antialiased">
+    <div className="min-h-screen bg-background text-foreground font-body antialiased">
       {/* Header */}
-      <header className="flex items-center justify-between p-4 bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
-        <h1 className="text-xl md:text-2xl font-bold text-gray-900">
+      <header className="flex items-center justify-between p-4 bg-card/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <h1 className="text-xl md:text-2xl font-bold text-primary-foreground">
           Professor Sérgio – Aulas de Inglês
         </h1>
         <nav className="hidden md:flex items-center space-x-6 text-base">
-          <a href="#sobre" className="text-gray-600 hover:text-primary transition-colors">Sobre</a>
-          <a href="#planos" className="text-gray-600 hover:text-primary transition-colors">Plano</a>
-          <a href="#depoimentos" className="text-gray-600 hover:text-primary transition-colors">Depoimentos</a>
-          <a href="#faq" className="text-gray-600 hover:text-primary transition-colors">FAQ</a>
+          <a href="#sobre" className="text-muted-foreground hover:text-primary transition-colors">Sobre</a>
+          <a href="#planos" className="text-muted-foreground hover:text-primary transition-colors">Plano</a>
+          <a href="#depoimentos" className="text-muted-foreground hover:text-primary transition-colors">Depoimentos</a>
+          <a href="#faq" className="text-muted-foreground hover:text-primary transition-colors">FAQ</a>
           <Button 
             size="sm"
             className="bg-primary text-primary-foreground hover:bg-primary/90"
@@ -73,14 +73,14 @@ export default function SiteProfessorSergio() {
             Contato
            </Button>
         </nav>
-        <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-gray-700 p-2 z-50">
+        <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-muted-foreground p-2 z-50">
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </header>
 
       {/* Mobile Menu */}
-      <div className={`fixed inset-0 bg-gray-900 bg-opacity-95 z-40 transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out md:hidden`}>
-          <div className="flex flex-col items-center justify-center h-full space-y-8 text-white text-2xl">
+      <div className={`fixed inset-0 bg-background/95 z-40 transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out md:hidden`}>
+          <div className="flex flex-col items-center justify-center h-full space-y-8 text-primary-foreground text-2xl">
               <a href="#sobre" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Sobre</a>
               <a href="#planos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Plano</a>
               <a href="#depoimentos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Depoimentos</a>
@@ -92,13 +92,13 @@ export default function SiteProfessorSergio() {
 
       {/* Hero Section */}
       <main className="py-12 px-4 sm:px-6 lg:px-8">
-        <section className="text-center py-16 sm:py-24 px-6 bg-white rounded-2xl shadow-lg">
+        <section className="text-center py-16 sm:py-24 px-6 bg-card rounded-2xl shadow-lg">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl sm:text-6xl font-extrabold text-gray-900 mb-4 leading-tight">
+            <h2 className="text-4xl sm:text-6xl font-extrabold text-primary-foreground mb-4 leading-tight">
               Aprenda Inglês no Seu Ritmo, Onde Estiver
             </h2>
-            <p className="mt-6 text-lg sm:text-xl max-w-2xl mx-auto text-gray-600 leading-relaxed">
-              Aulas personalizadas e suporte contínuo via WhatsApp. Invista em você por apenas <span className="font-bold text-gray-800">R$130 por mês</span>.
+            <p className="mt-6 text-lg sm:text-xl max-w-2xl mx-auto text-muted-foreground leading-relaxed">
+              Aulas personalizadas e suporte contínuo via WhatsApp. Invista em você por apenas <span className="font-bold text-foreground">R$130 por mês</span>.
             </p>
             <Button
               className="mt-10 bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg transform hover:scale-105 transition-transform"
@@ -110,10 +110,10 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* Sobre Mim */}
-        <section id="sobre" className="py-20 px-6 bg-white mt-12 rounded-2xl shadow-lg">
+        <section id="sobre" className="py-20 px-6 bg-card mt-12 rounded-2xl shadow-lg">
           <div className="max-w-3xl mx-auto text-center">
-            <h3 className="text-3xl font-bold text-gray-800 mb-6">Sobre o Método</h3>
-            <div className="text-lg text-gray-700 space-y-4 text-left sm:text-center">
+            <h3 className="text-3xl font-bold text-primary-foreground mb-6">Sobre o Método</h3>
+            <div className="text-lg text-muted-foreground space-y-4 text-left sm:text-center">
               <p>
                 Olá! Sou o Professor Sérgio. Com anos de experiência, desenvolvi um método de ensino de inglês focado na praticidade e na conversação do dia a dia.
               </p>
@@ -125,13 +125,13 @@ export default function SiteProfessorSergio() {
         </section>
         
         {/* Planos */}
-        <section id="planos" className="py-20 px-6 bg-white mt-12 rounded-2xl shadow-lg">
+        <section id="planos" className="py-20 px-6 bg-card mt-12 rounded-2xl shadow-lg">
           <div className="max-w-4xl mx-auto text-center">
-            <h3 className="text-3xl font-bold text-gray-800 mb-12">Um Plano Simples e Completo</h3>
-            <div className="bg-slate-50 rounded-2xl border border-border shadow-xl p-10 transform hover:-translate-y-2 transition-transform duration-300 max-w-md mx-auto">
-              <h4 className="text-2xl font-semibold mb-2 text-gray-900">Plano Mensal</h4>
-              <p className="text-5xl font-bold mb-6 text-gray-900">R$130<span className="text-lg font-medium text-gray-500">/mês</span></p>
-              <ul className="text-left space-y-4 text-gray-600 mb-8">
+            <h3 className="text-3xl font-bold text-primary-foreground mb-12">Um Plano Simples e Completo</h3>
+            <div className="bg-secondary rounded-2xl border border-border shadow-xl p-10 transform hover:-translate-y-2 transition-transform duration-300 max-w-md mx-auto">
+              <h4 className="text-2xl font-semibold mb-2 text-primary-foreground">Plano Mensal</h4>
+              <p className="text-5xl font-bold mb-6 text-primary-foreground">R$130<span className="text-lg font-medium text-muted-foreground">/mês</span></p>
+              <ul className="text-left space-y-4 text-muted-foreground mb-8">
                   <li className="flex items-center"><span className="text-primary mr-3">✓</span> Aulas personalizadas via WhatsApp</li>
                   <li className="flex items-center"><span className="text-primary mr-3">✓</span> Foco em conversação e audição</li>
                   <li className="flex items-center"><span className="text-primary mr-3">✓</span> Material didático digital incluso</li>
@@ -149,17 +149,17 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* Depoimentos */}
-        <section id="depoimentos" className="py-20 px-6 bg-white mt-12 rounded-2xl shadow-lg">
+        <section id="depoimentos" className="py-20 px-6 bg-card mt-12 rounded-2xl shadow-lg">
             <div className="max-w-5xl mx-auto text-center">
-                <h3 className="text-3xl font-bold text-gray-800 mb-12">O Que Meus Alunos Dizem</h3>
+                <h3 className="text-3xl font-bold text-primary-foreground mb-12">O Que Meus Alunos Dizem</h3>
                 <div className="grid md:grid-cols-3 gap-8">
                     {testimonials.map((testimonial, index) => (
-                        <div key={index} className="bg-slate-50 p-8 rounded-xl shadow-lg text-left">
+                        <div key={index} className="bg-secondary p-8 rounded-xl shadow-lg text-left">
                             <div className="flex mb-4">
                                 {[...Array(testimonial.stars)].map((_, i) => <Star key={i} className="text-yellow-400 fill-yellow-400" />)}
                             </div>
-                            <p className="text-gray-600 mb-4">"{testimonial.text}"</p>
-                            <p className="font-bold text-gray-800">- {testimonial.name}</p>
+                            <p className="text-muted-foreground mb-4">"{testimonial.text}"</p>
+                            <p className="font-bold text-primary-foreground">- {testimonial.name}</p>
                         </div>
                     ))}
                 </div>
@@ -167,25 +167,25 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="py-20 px-6 bg-white mt-12 rounded-2xl shadow-lg">
+        <section id="faq" className="py-20 px-6 bg-card mt-12 rounded-2xl shadow-lg">
             <div className="max-w-3xl mx-auto">
-                <h3 className="text-3xl font-bold text-center text-gray-800 mb-12">Perguntas Frequentes</h3>
+                <h3 className="text-3xl font-bold text-center text-primary-foreground mb-12">Perguntas Frequentes</h3>
                 <Accordion type="single" collapsible className="w-full space-y-4">
-                    <AccordionItem value="item-1" className="bg-slate-50 rounded-lg px-6 border-b-0">
-                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left">Como funcionam as aulas?</AccordionTrigger>
-                        <AccordionContent className="text-base text-gray-700 pb-4 text-left">
+                    <AccordionItem value="item-1" className="bg-secondary rounded-lg px-6 border-b-0">
+                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left text-primary-foreground">Como funcionam as aulas?</AccordionTrigger>
+                        <AccordionContent className="text-base text-muted-foreground pb-4 text-left">
                             As aulas são enviadas diariamente pelo WhatsApp, contendo áudios, vídeos, textos e exercícios interativos. Você pode estudar no seu tempo e tirar dúvidas diretamente comigo sempre que precisar.
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="item-2" className="bg-slate-50 rounded-lg px-6 border-b-0">
-                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left">Preciso ter conhecimento prévio?</AccordionTrigger>
-                        <AccordionContent className="text-base text-gray-700 pb-4 text-left">
+                    <AccordionItem value="item-2" className="bg-secondary rounded-lg px-6 border-b-0">
+                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left text-primary-foreground">Preciso ter conhecimento prévio?</AccordionTrigger>
+                        <AccordionContent className="text-base text-muted-foreground pb-4 text-left">
                             Não! O curso é 100% adaptado para todos os níveis, do básico ao avançado. Começamos com uma avaliação inicial para entender suas necessidades e personalizar seu aprendizado.
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="item-3" className="bg-slate-50 rounded-lg px-6 border-b-0">
-                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left">Como é feito o pagamento?</AccordionTrigger>
-                        <AccordionContent className="text-base text-gray-700 pb-4 text-left">
+                    <AccordionItem value="item-3" className="bg-secondary rounded-lg px-6 border-b-0">
+                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left text-primary-foreground">Como é feito o pagamento?</AccordionTrigger>
+                        <AccordionContent className="text-base text-muted-foreground pb-4 text-left">
                             O pagamento é mensal, no valor de R$130, e pode ser feito via Pix de forma simples e segura. Após a confirmação, você já recebe o acesso e o material para iniciar suas aulas.
                         </AccordionContent>
                     </AccordionItem>
@@ -195,22 +195,19 @@ export default function SiteProfessorSergio() {
       </main>
 
       {/* Footer */}
-      <footer id="contato" className="bg-gray-800 text-white py-12 px-6 mt-12">
+      <footer id="contato" className="bg-card text-primary-foreground py-12 px-6 mt-12">
           <div className="max-w-4xl mx-auto text-center">
               <h3 className="text-3xl font-bold mb-4">Pronto para Falar Inglês?</h3>
-              <p className="mb-8 text-gray-300">Clique no botão abaixo para falar comigo no WhatsApp e tirar qualquer outra dúvida.</p>
+              <p className="mb-8 text-muted-foreground">Clique no botão abaixo para falar comigo no WhatsApp e tirar qualquer outra dúvida.</p>
               <Button
                 className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl shadow-lg text-lg"
                 onClick={() => window.location.href = whatsappLink}
               >
                 <MessageCircle className="mr-2" /> Fale Comigo no WhatsApp
               </Button>
-              <p className="mt-10 text-gray-400 text-sm">Professor Sérgio © 2024 - Todos os direitos reservados.</p>
+              <p className="mt-10 text-muted-foreground text-sm">Professor Sérgio © 2024 - Todos os direitos reservados.</p>
           </div>
       </footer>
     </div>
   );
 }
-
-    
-    
