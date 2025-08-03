@@ -54,9 +54,9 @@ export default function SiteProfessorSergio() {
   ];
 
   return (
-    <div className="min-h-screen text-gray-800 font-body antialiased">
+    <div className="min-h-screen bg-slate-100 text-gray-800 font-body antialiased">
       {/* Header */}
-      <header className="flex items-center justify-between p-4 bg-background/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+      <header className="flex items-center justify-between p-4 bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
         <h1 className="text-xl md:text-2xl font-bold text-gray-900">
           Professor Sérgio – Aulas de Inglês
         </h1>
@@ -91,8 +91,8 @@ export default function SiteProfessorSergio() {
 
 
       {/* Hero Section */}
-      <main>
-        <section className="text-center py-24 sm:py-32 px-6 bg-card">
+      <main className="py-12">
+        <section className="text-center py-16 sm:py-24 px-6 bg-white">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-4xl sm:text-6xl font-extrabold text-gray-900 mb-4 leading-tight">
               Aprenda Inglês no Seu Ritmo, Onde Estiver
@@ -110,7 +110,7 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* Sobre Mim */}
-        <section id="sobre" className="py-20 px-6 bg-background">
+        <section id="sobre" className="py-20 px-6 bg-white mt-12">
           <div className="max-w-3xl mx-auto text-center">
             <h3 className="text-3xl font-bold text-gray-800 mb-6">Sobre o Método</h3>
             <div className="text-lg text-gray-700 space-y-4 text-left sm:text-center">
@@ -125,10 +125,10 @@ export default function SiteProfessorSergio() {
         </section>
         
         {/* Planos */}
-        <section id="planos" className="py-20 px-6 bg-card">
+        <section id="planos" className="py-20 px-6 bg-white mt-12">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-3xl font-bold text-gray-800 mb-12">Um Plano Simples e Completo</h3>
-            <div className="bg-background rounded-2xl border border-border shadow-xl p-10 transform hover:-translate-y-2 transition-transform duration-300 max-w-md mx-auto">
+            <div className="bg-slate-50 rounded-2xl border border-border shadow-xl p-10 transform hover:-translate-y-2 transition-transform duration-300 max-w-md mx-auto">
               <h4 className="text-2xl font-semibold mb-2 text-gray-900">Plano Mensal</h4>
               <p className="text-5xl font-bold mb-6 text-gray-900">R$130<span className="text-lg font-medium text-gray-500">/mês</span></p>
               <ul className="text-left space-y-4 text-gray-600 mb-8">
@@ -149,12 +149,12 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* Depoimentos */}
-        <section id="depoimentos" className="py-20 px-6 bg-background">
+        <section id="depoimentos" className="py-20 px-6 bg-white mt-12">
             <div className="max-w-5xl mx-auto text-center">
                 <h3 className="text-3xl font-bold text-gray-800 mb-12">O Que Meus Alunos Dizem</h3>
                 <div className="grid md:grid-cols-3 gap-8">
                     {testimonials.map((testimonial, index) => (
-                        <div key={index} className="bg-card p-8 rounded-xl shadow-lg text-left">
+                        <div key={index} className="bg-slate-50 p-8 rounded-xl shadow-lg text-left">
                             <div className="flex mb-4">
                                 {[...Array(testimonial.stars)].map((_, i) => <Star key={i} className="text-yellow-400 fill-yellow-400" />)}
                             </div>
@@ -167,23 +167,23 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="py-20 px-6 bg-card">
+        <section id="faq" className="py-20 px-6 bg-white mt-12">
             <div className="max-w-3xl mx-auto">
                 <h3 className="text-3xl font-bold text-center text-gray-800 mb-12">Perguntas Frequentes</h3>
                 <Accordion type="single" collapsible className="w-full space-y-4">
-                    <AccordionItem value="item-1" className="bg-background rounded-lg px-6 border-b-0">
+                    <AccordionItem value="item-1" className="bg-slate-50 rounded-lg px-6 border-b-0">
                         <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left">Como funcionam as aulas?</AccordionTrigger>
                         <AccordionContent className="text-base text-gray-700 pb-4 text-left">
                             As aulas são enviadas diariamente pelo WhatsApp, contendo áudios, vídeos, textos e exercícios interativos. Você pode estudar no seu tempo e tirar dúvidas diretamente comigo sempre que precisar.
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="item-2" className="bg-background rounded-lg px-6 border-b-0">
+                    <AccordionItem value="item-2" className="bg-slate-50 rounded-lg px-6 border-b-0">
                         <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left">Preciso ter conhecimento prévio?</AccordionTrigger>
                         <AccordionContent className="text-base text-gray-700 pb-4 text-left">
                             Não! O curso é 100% adaptado para todos os níveis, do básico ao avançado. Começamos com uma avaliação inicial para entender suas necessidades e personalizar seu aprendizado.
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="item-3" className="bg-background rounded-lg px-6 border-b-0">
+                    <AccordionItem value="item-3" className="bg-slate-50 rounded-lg px-6 border-b-0">
                         <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left">Como é feito o pagamento?</AccordionTrigger>
                         <AccordionContent className="text-base text-gray-700 pb-4 text-left">
                             O pagamento é mensal, no valor de R$130, e pode ser feito via Pix de forma simples e segura. Após a confirmação, você já recebe o acesso e o material para iniciar suas aulas.
@@ -211,3 +211,5 @@ export default function SiteProfessorSergio() {
     </div>
   );
 }
+
+    
