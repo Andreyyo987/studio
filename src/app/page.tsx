@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Star, MessageCircle, Menu, X } from 'lucide-react';
+import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare } from 'lucide-react';
 
 export default function SiteProfessorSergio() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -110,15 +110,24 @@ export default function SiteProfessorSergio() {
 
         {/* Sobre Mim */}
         <section id="sobre" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
-          <div className="max-w-3xl mx-auto text-center">
-            <h3 className="text-3xl font-bold text-card-foreground mb-6">Sobre o Método</h3>
-            <div className="text-lg text-muted-foreground space-y-4 text-left sm:text-center">
-              <p>
-                Olá! Sou o Professor Sérgio. Com anos de experiência, desenvolvi um método de ensino de inglês focado na praticidade e na conversação do dia a dia.
-              </p>
-              <p>
-                As aulas são enviadas pelo WhatsApp, permitindo que você estude com total flexibilidade. Meu objetivo é que você ganhe confiança e fluência para se comunicar em qualquer situação, de forma simples e direta.
-              </p>
+          <div className="max-w-4xl mx-auto text-center">
+            <h3 className="text-3xl font-bold text-card-foreground mb-12">Um Método Pensado para Você</h3>
+            <div className="grid md:grid-cols-3 gap-8 text-left">
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                <BookOpen className="w-12 h-12 text-primary mb-4" />
+                <h4 className="text-xl font-semibold mb-2 text-card-foreground">Aulas Práticas</h4>
+                <p className="text-muted-foreground">O curso é focado em situações reais. Você aprenderá o inglês que realmente importa para o dia a dia, viagens e trabalho, com lições que incluem áudios, vídeos e exercícios interativos.</p>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                <Target className="w-12 h-12 text-primary mb-4" />
+                <h4 className="text-xl font-semibold mb-2 text-card-foreground">100% Personalizado</h4>
+                <p className="text-muted-foreground">O aprendizado é adaptado ao seu nível e aos seus objetivos. Do básico ao avançado, o plano de estudos é feito sob medida para garantir que você evolua no seu ritmo.</p>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                <MessageSquare className="w-12 h-12 text-primary mb-4" />
+                <h4 className="text-xl font-semibold mb-2 text-card-foreground">Suporte Contínuo</h4>
+                <p className="text-muted-foreground">Tenha um canal direto comigo via WhatsApp para tirar dúvidas, enviar atividades e receber correções. O suporte é individual e contínuo, garantindo que você nunca estude sozinho.</p>
+              </div>
             </div>
           </div>
         </section>
@@ -171,21 +180,27 @@ export default function SiteProfessorSergio() {
                 <h3 className="text-3xl font-bold text-center text-card-foreground mb-12">Perguntas Frequentes</h3>
                 <Accordion type="single" collapsible className="w-full space-y-4">
                     <AccordionItem value="item-1" className="bg-secondary rounded-lg px-6 border-b-0">
-                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left text-card-foreground">Como funcionam as aulas?</AccordionTrigger>
+                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left text-card-foreground">Como as aulas são entregues?</AccordionTrigger>
                         <AccordionContent className="text-base text-muted-foreground pb-4 text-left">
-                            As aulas são enviadas diariamente pelo WhatsApp, contendo áudios, vídeos, textos e exercícios interativos. Você pode estudar no seu tempo e tirar dúvidas diretamente comigo sempre que precisar.
+                            As aulas são enviadas diariamente (de segunda a sexta) pelo WhatsApp. Elas consistem em uma combinação de áudios, vídeos curtos, textos e exercícios interativos para praticar o que foi aprendido. Você estuda no seu tempo, com total flexibilidade.
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-2" className="bg-secondary rounded-lg px-6 border-b-0">
                         <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left text-card-foreground">Preciso ter conhecimento prévio?</AccordionTrigger>
                         <AccordionContent className="text-base text-muted-foreground pb-4 text-left">
-                            Não! O curso é 100% adaptado para todos os níveis, do básico ao avançado. Começamos com uma avaliação inicial para entender suas necessidades e personalizar seu aprendizado.
+                            Não! O curso é 100% adaptado para todos os níveis, do básico ao avançado. Após a inscrição, faremos uma avaliação inicial para entender suas necessidades, definir seus objetivos e personalizar seu plano de aprendizado.
                         </AccordionContent>
                     </AccordionItem>
                     <AccordionItem value="item-3" className="bg-secondary rounded-lg px-6 border-b-0">
+                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left text-card-foreground">Como funciona o suporte e a correção?</AccordionTrigger>
+                        <AccordionContent className="text-base text-muted-foreground pb-4 text-left">
+                            Você pode enviar suas dúvidas e atividades a qualquer momento pelo WhatsApp. Eu, Professor Sérgio, responderei pessoalmente, corrigindo pronúncia (através de áudio), gramática e tirando qualquer dúvida sobre o material.
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-4" className="bg-secondary rounded-lg px-6 border-b-0">
                         <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left text-card-foreground">Como é feito o pagamento?</AccordionTrigger>
                         <AccordionContent className="text-base text-muted-foreground pb-4 text-left">
-                            O pagamento é mensal, no valor de R$130, e pode ser feito via Pix de forma simples e segura. Após a confirmação, você já recebe o acesso e o material para iniciar suas aulas.
+                            O pagamento é mensal, no valor de R$130, e pode ser feito via Pix de forma simples e segura. Não há taxa de matrícula nem contrato de fidelidade. Após a confirmação, você já recebe o acesso e o material para iniciar suas aulas.
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
