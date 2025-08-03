@@ -114,7 +114,7 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'fade-in-up': 'fade-in-up 0.8s ease-out forwards',
-        'rgb-text': 'rgb-text 10s ease infinite',
+        'rgb-text': 'rgb-text 8s ease infinite',
       },
     },
   },
