@@ -212,7 +212,7 @@ export default function SiteProfessorSergio() {
       <footer id="contato" className="bg-card text-foreground py-12 px-6 mt-12">
           <div className="max-w-4xl mx-auto text-center">
               <h3 className="text-3xl font-bold mb-4">Pronto para Falar Inglês?</h3>
-              <p className="mb-8 text-muted-foreground">Clique no botão abaixo para falar comigo no WhatsApp e tirar qualquer outra dúvida.</p>
+              <p className="mb-8 text-muted-foreground">Clique no botão abaixo para assinar o plano e começar suas aulas de inglês diretamente pelo WhatsApp.</p>
               <Button
                 className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl shadow-lg text-lg"
                 onClick={() => setShowPayment(true)}
