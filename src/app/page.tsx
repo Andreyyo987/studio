@@ -56,18 +56,18 @@ export default function SiteProfessorSergio() {
   return (
     <div className="min-h-screen text-gray-800 font-body antialiased">
       {/* Header */}
-      <header className="flex items-center justify-between p-4 bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+      <header className="flex items-center justify-between p-4 bg-background/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
         <h1 className="text-xl md:text-2xl font-bold text-gray-900">
           Professor Sérgio – Aulas de Inglês
         </h1>
         <nav className="hidden md:flex items-center space-x-6 text-base">
-          <a href="#sobre" className="text-gray-600 hover:text-gray-900 transition-colors">Sobre</a>
-          <a href="#planos" className="text-gray-600 hover:text-gray-900 transition-colors">Plano</a>
-          <a href="#depoimentos" className="text-gray-600 hover:text-gray-900 transition-colors">Depoimentos</a>
-          <a href="#faq" className="text-gray-600 hover:text-gray-900 transition-colors">FAQ</a>
+          <a href="#sobre" className="text-gray-600 hover:text-primary transition-colors">Sobre</a>
+          <a href="#planos" className="text-gray-600 hover:text-primary transition-colors">Plano</a>
+          <a href="#depoimentos" className="text-gray-600 hover:text-primary transition-colors">Depoimentos</a>
+          <a href="#faq" className="text-gray-600 hover:text-primary transition-colors">FAQ</a>
           <Button 
             size="sm"
-            className="bg-gray-800 text-white hover:bg-gray-900"
+            className="bg-primary text-primary-foreground hover:bg-primary/90"
             onClick={() => window.location.href = whatsappLink}
            >
             Contato
@@ -81,18 +81,18 @@ export default function SiteProfessorSergio() {
       {/* Mobile Menu */}
       <div className={`fixed inset-0 bg-gray-900 bg-opacity-95 z-40 transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out md:hidden`}>
           <div className="flex flex-col items-center justify-center h-full space-y-8 text-white text-2xl">
-              <a href="#sobre" className="block text-center hover:text-green-400" onClick={() => setMenuOpen(false)}>Sobre</a>
-              <a href="#planos" className="block text-center hover:text-green-400" onClick={() => setMenuOpen(false)}>Plano</a>
-              <a href="#depoimentos" className="block text-center hover:text-green-400" onClick={() => setMenuOpen(false)}>Depoimentos</a>
-              <a href="#faq" className="block text-center hover:text-green-400" onClick={() => setMenuOpen(false)}>FAQ</a>
-              <a href="#contato" className="block text-center hover:text-green-400" onClick={() => setMenuOpen(false)}>Contato</a>
+              <a href="#sobre" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Sobre</a>
+              <a href="#planos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Plano</a>
+              <a href="#depoimentos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Depoimentos</a>
+              <a href="#faq" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>FAQ</a>
+              <a href="#contato" className="block text-center hover:text-primary" onClick={() => window.location.href = whatsappLink}>Contato</a>
           </div>
       </div>
 
 
       {/* Hero Section */}
       <main>
-        <section className="text-center py-24 sm:py-32 px-6 bg-white">
+        <section className="text-center py-24 sm:py-32 px-6 bg-card">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-4xl sm:text-6xl font-extrabold text-gray-900 mb-4 leading-tight">
               Aprenda Inglês no Seu Ritmo, Onde Estiver
@@ -101,7 +101,7 @@ export default function SiteProfessorSergio() {
               Aulas personalizadas e suporte contínuo via WhatsApp. Invista em você por apenas <span className="font-bold text-gray-800">R$130 por mês</span>.
             </p>
             <Button
-              className="mt-10 bg-green-600 text-white text-lg px-8 py-4 rounded-xl hover:bg-green-700 shadow-lg transform hover:scale-105 transition-transform"
+              className="mt-10 bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg transform hover:scale-105 transition-transform"
               onClick={() => setShowPayment(true)}
             >
               Quero Começar Agora!
@@ -110,7 +110,7 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* Sobre Mim */}
-        <section id="sobre" className="py-20 px-6 bg-gray-50">
+        <section id="sobre" className="py-20 px-6 bg-background">
           <div className="max-w-3xl mx-auto text-center">
             <h3 className="text-3xl font-bold text-gray-800 mb-6">Sobre o Método</h3>
             <div className="text-lg text-gray-700 space-y-4 text-left sm:text-center">
@@ -125,21 +125,21 @@ export default function SiteProfessorSergio() {
         </section>
         
         {/* Planos */}
-        <section id="planos" className="py-20 px-6 bg-white">
+        <section id="planos" className="py-20 px-6 bg-card">
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-3xl font-bold text-gray-800 mb-12">Um Plano Simples e Completo</h3>
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-xl p-10 transform hover:-translate-y-2 transition-transform duration-300 max-w-md mx-auto">
+            <div className="bg-background rounded-2xl border border-border shadow-xl p-10 transform hover:-translate-y-2 transition-transform duration-300 max-w-md mx-auto">
               <h4 className="text-2xl font-semibold mb-2 text-gray-900">Plano Mensal</h4>
               <p className="text-5xl font-bold mb-6 text-gray-900">R$130<span className="text-lg font-medium text-gray-500">/mês</span></p>
               <ul className="text-left space-y-4 text-gray-600 mb-8">
-                  <li className="flex items-center"><span className="text-green-500 mr-3">✓</span> Aulas personalizadas via WhatsApp</li>
-                  <li className="flex items-center"><span className="text-green-500 mr-3">✓</span> Foco em conversação e audição</li>
-                  <li className="flex items-center"><span className="text-green-500 mr-3">✓</span> Material didático digital incluso</li>
-                  <li className="flex items-center"><span className="text-green-500 mr-3">✓</span> Suporte direto e correção de atividades</li>
-                  <li className="flex items-center"><span className="text-green-500 mr-3">✓</span> Flexibilidade total de horários</li>
+                  <li className="flex items-center"><span className="text-primary mr-3">✓</span> Aulas personalizadas via WhatsApp</li>
+                  <li className="flex items-center"><span className="text-primary mr-3">✓</span> Foco em conversação e audição</li>
+                  <li className="flex items-center"><span className="text-primary mr-3">✓</span> Material didático digital incluso</li>
+                  <li className="flex items-center"><span className="text-primary mr-3">✓</span> Suporte direto e correção de atividades</li>
+                  <li className="flex items-center"><span className="text-primary mr-3">✓</span> Flexibilidade total de horários</li>
               </ul>
               <Button
-                className="w-full bg-green-600 text-white text-lg px-8 py-4 rounded-xl hover:bg-green-700 shadow-lg"
+                className="w-full bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg"
                 onClick={() => setShowPayment(true)}
               >
                 Assinar o Plano
@@ -149,14 +149,14 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* Depoimentos */}
-        <section id="depoimentos" className="py-20 px-6 bg-gray-50">
+        <section id="depoimentos" className="py-20 px-6 bg-background">
             <div className="max-w-5xl mx-auto text-center">
                 <h3 className="text-3xl font-bold text-gray-800 mb-12">O Que Meus Alunos Dizem</h3>
                 <div className="grid md:grid-cols-3 gap-8">
                     {testimonials.map((testimonial, index) => (
-                        <div key={index} className="bg-white p-8 rounded-xl shadow-lg text-left">
+                        <div key={index} className="bg-card p-8 rounded-xl shadow-lg text-left">
                             <div className="flex mb-4">
-                                {[...Array(testimonial.stars)].map((_, i) => <Star key={i} className="text-yellow-400 fill-current" />)}
+                                {[...Array(testimonial.stars)].map((_, i) => <Star key={i} className="text-yellow-400 fill-yellow-400" />)}
                             </div>
                             <p className="text-gray-600 mb-4">"{testimonial.text}"</p>
                             <p className="font-bold text-gray-800">- {testimonial.name}</p>
@@ -167,25 +167,25 @@ export default function SiteProfessorSergio() {
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="py-20 px-6 bg-white">
+        <section id="faq" className="py-20 px-6 bg-card">
             <div className="max-w-3xl mx-auto">
                 <h3 className="text-3xl font-bold text-center text-gray-800 mb-12">Perguntas Frequentes</h3>
                 <Accordion type="single" collapsible className="w-full space-y-4">
-                    <AccordionItem value="item-1" className="bg-gray-50 rounded-lg px-6 border-b-0">
-                        <AccordionTrigger className="font-semibold text-lg hover:no-underline">Como funcionam as aulas?</AccordionTrigger>
-                        <AccordionContent className="text-base text-gray-700 pb-4">
+                    <AccordionItem value="item-1" className="bg-background rounded-lg px-6 border-b-0">
+                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left">Como funcionam as aulas?</AccordionTrigger>
+                        <AccordionContent className="text-base text-gray-700 pb-4 text-left">
                             As aulas são enviadas diariamente pelo WhatsApp, contendo áudios, vídeos, textos e exercícios interativos. Você pode estudar no seu tempo e tirar dúvidas diretamente comigo sempre que precisar.
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="item-2" className="bg-gray-50 rounded-lg px-6 border-b-0">
-                        <AccordionTrigger className="font-semibold text-lg hover:no-underline">Preciso ter conhecimento prévio?</AccordionTrigger>
-                        <AccordionContent className="text-base text-gray-700 pb-4">
+                    <AccordionItem value="item-2" className="bg-background rounded-lg px-6 border-b-0">
+                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left">Preciso ter conhecimento prévio?</AccordionTrigger>
+                        <AccordionContent className="text-base text-gray-700 pb-4 text-left">
                             Não! O curso é 100% adaptado para todos os níveis, do básico ao avançado. Começamos com uma avaliação inicial para entender suas necessidades e personalizar seu aprendizado.
                         </AccordionContent>
                     </AccordionItem>
-                    <AccordionItem value="item-3" className="bg-gray-50 rounded-lg px-6 border-b-0">
-                        <AccordionTrigger className="font-semibold text-lg hover:no-underline">Como é feito o pagamento?</AccordionTrigger>
-                        <AccordionContent className="text-base text-gray-700 pb-4">
+                    <AccordionItem value="item-3" className="bg-background rounded-lg px-6 border-b-0">
+                        <AccordionTrigger className="font-semibold text-lg hover:no-underline text-left">Como é feito o pagamento?</AccordionTrigger>
+                        <AccordionContent className="text-base text-gray-700 pb-4 text-left">
                             O pagamento é mensal, no valor de R$130, e pode ser feito via Pix de forma simples e segura. Após a confirmação, você já recebe o acesso e o material para iniciar suas aulas.
                         </AccordionContent>
                     </AccordionItem>
