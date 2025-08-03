@@ -205,7 +205,7 @@ export default function SiteProfessorSergio() {
                 <MessageCircle className="mr-2" /> Fale Comigo no WhatsApp
               </Button>
               <p className="mt-10 text-muted-foreground text-sm">Professor Sérgio © 2024 - Todos os direitos reservados.</p>
-              <p className="mt-4 text-sm font-semibold animate-rgb-text bg-clip-text text-transparent bg-gradient-to-r from-red-500 via-green-500 to-blue-500">Desenvolvido por Andrey</p>
+              <p className="mt-4 text-sm font-semibold animate-rgb-text bg-clip-text text-transparent bg-gradient-to-r from-red-500 via-green-500 to-blue-500 [background-size:200%_auto]">Desenvolvido por Andrey</p>
           </div>
       </footer>
     </div>
