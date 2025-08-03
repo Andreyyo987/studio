@@ -215,9 +215,9 @@ export default function SiteProfessorSergio() {
               <p className="mb-8 text-muted-foreground">Clique no botão abaixo para falar comigo no WhatsApp e tirar qualquer outra dúvida.</p>
               <Button
                 className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl shadow-lg text-lg"
-                onClick={() => window.location.href = whatsappLink}
+                onClick={() => setShowPayment(true)}
               >
-                <MessageCircle className="mr-2" /> Fale Comigo no WhatsApp
+                <MessageCircle className="mr-2" /> Assinar o Plano
               </Button>
               <p className="mt-10 text-muted-foreground text-sm">Professor Sérgio © 2024 - Todos os direitos reservados.</p>
               <p className="mt-4 text-sm font-semibold animate-rgb-text bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-500 via-red-500 to-amber-500 [background-size:200%_auto]">Desenvolvido por Andrey</p>
