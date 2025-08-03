@@ -8,7 +8,7 @@ body {
 
 @layer base {
   :root {
-    --background: 215 30% 95%; /* Soft Light Slate Blue */
+    --background: 120 20% 96%; /* Soft Light Green */
     --foreground: 215 25% 25%;
     --card: 215 28% 100%;
     --card-foreground: 215 25% 25%;
