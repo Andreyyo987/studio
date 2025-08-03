@@ -4,12 +4,11 @@
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background-color: #f0f2f5; /* Light Grayish Blue Background */
 }
 
 @layer base {
   :root {
-    --background: 40 50% 98%; /* Light Warm Beige for cards/sections */
+    --background: 40 50% 95%; /* Light Warm Beige for cards/sections */
     --foreground: 25 35% 25%; /* Dark Brown */
     --card: 35 60% 98%; /* Lighter Beige */
     --card-foreground: 25 35% 25%;
@@ -69,7 +68,6 @@ body {
     @apply border-border;
   }
   body {
-    /* The main background is set above, this applies text color */
-    @apply text-foreground;
+    @apply bg-background text-foreground;
   }
 }
