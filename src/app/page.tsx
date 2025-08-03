@@ -14,7 +14,7 @@ export default function SiteProfessorSergio() {
 
   if (showPayment) {
     return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-foreground font-body">
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-foreground font-body">
         <div className="w-full max-w-md bg-card rounded-2xl shadow-2xl p-8 text-center">
             <h2 className="text-3xl font-bold mb-4 text-primary">Pagamento do Curso</h2>
             <p className="mb-6 text-muted-foreground">
@@ -53,7 +53,7 @@ export default function SiteProfessorSergio() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-body antialiased">
+    <div className="min-h-screen text-foreground font-body antialiased">
       {/* Header */}
       <header className="flex items-center justify-between p-4 bg-card/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
         <h1 className="text-xl md:text-2xl font-bold text-primary">
