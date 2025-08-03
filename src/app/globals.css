@@ -36,25 +36,25 @@ body {
   }
 
   .dark {
-    --background: 250 10% 17%; /* Dark Mauve */
-    --foreground: 250 5% 85%;
-    --card: 250 10% 22%;
-    --card-foreground: 250 5% 85%;
-    --popover: 250 10% 22%;
-    --popover-foreground: 250 5% 85%;
-    --primary: 25 80% 60%;
-    --primary-foreground: 25 10% 10%;
-    --secondary: 250 10% 27%;
-    --secondary-foreground: 250 5% 85%;
-    --muted: 250 10% 27%;
-    --muted-foreground: 250 5% 70%;
-    --accent: 25 70% 65%;
-    --accent-foreground: 25 10% 10%;
+    --background: 195 20% 15%; /* Soft Dark Teal */
+    --foreground: 195 5% 85%;
+    --card: 195 15% 20%;
+    --card-foreground: 195 5% 85%;
+    --popover: 195 15% 20%;
+    --popover-foreground: 195 5% 85%;
+    --primary: 180 80% 60%; /* Cyan accent */
+    --primary-foreground: 180 10% 10%;
+    --secondary: 195 15% 25%;
+    --secondary-foreground: 195 5% 85%;
+    --muted: 195 15% 25%;
+    --muted-foreground: 195 5% 70%;
+    --accent: 180 70% 65%;
+    --accent-foreground: 180 10% 10%;
     --destructive: 0 70% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 250 10% 32%;
-    --input: 250 10% 32%;
-    --ring: 25 80% 60%;
+    --border: 195 15% 28%;
+    --input: 195 15% 28%;
+    --ring: 180 80% 60%;
     --chart-1: 25 70% 50%;
     --chart-2: 15 60% 45%;
     --chart-3: 35 80% 55%;
