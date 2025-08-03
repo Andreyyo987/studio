@@ -54,7 +54,7 @@ export default function SiteProfessorSergio() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-800 font-body antialiased">
+    <div className="min-h-screen text-gray-800 font-body antialiased">
       {/* Header */}
       <header className="flex items-center justify-between p-4 bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
         <h1 className="text-xl md:text-2xl font-bold text-gray-900">
@@ -211,5 +211,3 @@ export default function SiteProfessorSergio() {
     </div>
   );
 }
-
-    
