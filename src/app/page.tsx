@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, Loader2, CheckCircle } from 'lucide-react';
+import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, Loader2, CheckCircle, GraduationCap, Heart, Sparkles } from 'lucide-react';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
@@ -226,6 +226,43 @@ export default function SiteProfessorSergio() {
             >
               Quero Começar Agora!
             </Button>
+          </div>
+        </section>
+
+        {/* Conheça o Professor */}
+        <section id="conheca" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
+          <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <h3 className="text-3xl font-bold text-card-foreground">Conheça o Professor</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Com anos de experiência e uma paixão contagiante por ensinar, o Professor Sérgio desenvolveu um método que vai além da gramática. O foco é na comunicação real, preparando você para usar o inglês com confiança em qualquer situação.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Ele acredita que aprender um novo idioma é uma jornada de descobertas. Por isso, oferece um suporte próximo e individualizado, garantindo que cada aluno receba a atenção necessária para alcançar a fluência no seu próprio ritmo.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-6">
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                  <GraduationCap className="w-12 h-12 text-primary mb-4" />
+                  <h4 className="text-xl font-semibold text-card-foreground">Didática Moderna</h4>
+                  <p className="text-muted-foreground text-sm">Foco em conversação e situações práticas.</p>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                  <Heart className="w-12 h-12 text-primary mb-4" />
+                  <h4 className="text-xl font-semibold text-card-foreground">Ensino com Paixão</h4>
+                  <p className="text-muted-foreground text-sm">Mais que um professor, um guia dedicado.</p>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                  <MessageCircle className="w-12 h-12 text-primary mb-4" />
+                  <h4 className="text-xl font-semibold text-card-foreground">Suporte Direto</h4>
+                  <p className="text-muted-foreground text-sm">Tire dúvidas a qualquer hora via WhatsApp.</p>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                  <Sparkles className="w-12 h-12 text-primary mb-4" />
+                  <h4 className="text-xl font-semibold text-card-foreground">Resultados Reais</h4>
+                  <p className="text-muted-foreground text-sm">Evolução constante com feedback personalizado.</p>
+              </div>
+            </div>
           </div>
         </section>
 
