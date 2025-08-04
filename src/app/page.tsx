@@ -7,11 +7,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, Loader2, CheckCircle, GraduationCap, Heart, Sparkles } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, Loader2, CheckCircle, GraduationCap, Heart, Sparkles, BrainCircuit } from 'lucide-react';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { verifyPayment } from "@/ai/flows/verify-payment-flow";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const paymentFormSchema = z.object({
   email: z.string().email({ message: "Por favor, insira um e-mail válido." }),
@@ -19,10 +21,46 @@ const paymentFormSchema = z.object({
 
 type PaymentFormValues = z.infer<typeof paymentFormSchema>;
 
+const quizQuestions = [
+  {
+    question: "Which of these is a synonym for 'happy'?",
+    options: ["Sad", "Joyful", "Angry", "Tired"],
+    answer: "Joyful",
+  },
+  {
+    question: "What is the past tense of 'go'?",
+    options: ["Goed", "Gone", "Went", "Going"],
+    answer: "Went",
+  },
+  {
+    question: "Choose the correct sentence:",
+    options: ["She don't like coffee.", "She doesn't likes coffee.", "She doesn't like coffee.", "She not like coffee."],
+    answer: "She doesn't like coffee.",
+  },
+  {
+    question: "The book is ___ the table.",
+    options: ["on", "in", "at", "with"],
+    answer: "on",
+  },
+  {
+    question: "What does 'to run into someone' mean?",
+    options: ["To physically collide with someone", "To meet someone by chance", "To dislike someone", "To run faster than someone"],
+    answer: "To meet someone by chance",
+  },
+];
+
+
 export default function SiteProfessorSergio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [paymentStep, setPaymentStep] = useState<'form' | 'verifying' | 'success'>('form');
   const { toast } = useToast();
+  
+  // Quiz State
+  const [isQuizOpen, setIsQuizOpen] = useState(false);
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [score, setScore] = useState(0);
+  const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [quizFinished, setQuizFinished] = useState(false);
 
   const whatsappLink = "https://wa.me/5541996676177";
 
@@ -54,6 +92,82 @@ export default function SiteProfessorSergio() {
       });
     }
   }
+
+  const handleNextQuestion = () => {
+    if (selectedAnswer === quizQuestions[currentQuestionIndex].answer) {
+      setScore(score + 1);
+    }
+    setSelectedAnswer(null);
+    if (currentQuestionIndex < quizQuestions.length - 1) {
+      setCurrentQuestionIndex(currentQuestionIndex + 1);
+    } else {
+      setQuizFinished(true);
+    }
+  };
+
+  const restartQuiz = () => {
+    setCurrentQuestionIndex(0);
+    setScore(0);
+    setSelectedAnswer(null);
+    setQuizFinished(false);
+  };
+  
+  const openQuiz = () => {
+    restartQuiz();
+    setIsQuizOpen(true);
+  }
+
+  const renderQuizContent = () => {
+    if (quizFinished) {
+      return (
+        <div className="text-center">
+          <DialogHeader>
+            <DialogTitle className="text-2xl mb-4">Quiz Finalizado!</DialogTitle>
+            <DialogDescription>
+              Sua pontuação final foi:
+            </DialogDescription>
+          </DialogHeader>
+          <p className="text-4xl font-bold my-6 text-primary">{score} / {quizQuestions.length}</p>
+          <DialogFooter className="sm:justify-center">
+            <Button onClick={restartQuiz}>Tentar Novamente</Button>
+            <Button variant="outline" onClick={() => setIsQuizOpen(false)}>Fechar</Button>
+          </DialogFooter>
+        </div>
+      );
+    }
+
+    const question = quizQuestions[currentQuestionIndex];
+    return (
+      <div>
+        <DialogHeader>
+          <DialogTitle>Pergunta {currentQuestionIndex + 1}/{quizQuestions.length}</DialogTitle>
+          <DialogDescription className="pt-4 text-lg text-foreground">
+            {question.question}
+          </DialogDescription>
+        </DialogHeader>
+        <div className="my-6">
+            <RadioGroup
+              value={selectedAnswer || ""}
+              onValueChange={setSelectedAnswer}
+              className="space-y-3"
+            >
+              {question.options.map((option) => (
+                <div key={option} className="flex items-center space-x-2">
+                  <RadioGroupItem value={option} id={option} />
+                  <FormLabel htmlFor={option} className="font-normal text-base text-muted-foreground">{option}</FormLabel>
+                </div>
+              ))}
+            </RadioGroup>
+        </div>
+        <DialogFooter>
+          <Button onClick={handleNextQuestion} disabled={!selectedAnswer}>
+            {currentQuestionIndex < quizQuestions.length - 1 ? "Próxima Pergunta" : "Finalizar Quiz"}
+          </Button>
+        </DialogFooter>
+      </div>
+    );
+  };
+
 
   const renderPaymentScreen = () => {
     switch (paymentStep) {
@@ -220,12 +334,22 @@ export default function SiteProfessorSergio() {
             <p className="mt-6 text-lg sm:text-xl max-w-2xl mx-auto text-muted-foreground leading-relaxed">
               Aulas personalizadas e suporte contínuo via WhatsApp. Invista em você por apenas <span className="font-bold text-foreground">R$130 por mês</span>.
             </p>
-            <Button
-              className="mt-10 bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg transform hover:scale-105 transition-transform"
-              onClick={handleShowPayment}
-            >
-              Quero Começar Agora!
-            </Button>
+            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button
+                className="bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg transform hover:scale-105 transition-transform"
+                onClick={handleShowPayment}
+              >
+                Quero Começar Agora!
+              </Button>
+               <Button
+                variant="outline"
+                className="text-lg px-8 py-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform"
+                onClick={openQuiz}
+              >
+                <BrainCircuit className="mr-2 h-5 w-5" />
+                Testar meu Inglês
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -366,6 +490,13 @@ export default function SiteProfessorSergio() {
         </section>
       </main>
 
+      {/* Quiz Modal */}
+      <Dialog open={isQuizOpen} onOpenChange={setIsQuizOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          {renderQuizContent()}
+        </DialogContent>
+      </Dialog>
+
       {/* Footer */}
       <footer id="contato" className="bg-card text-foreground py-12 px-6 mt-12">
           <div className="max-w-4xl mx-auto text-center">
@@ -383,4 +514,5 @@ export default function SiteProfessorSergio() {
       </footer>
     </div>
   );
-}
+
+    
