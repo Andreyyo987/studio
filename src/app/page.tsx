@@ -23,31 +23,31 @@ const paymentFormSchema = z.object({
 type PaymentFormValues = z.infer<typeof paymentFormSchema>;
 
 const quizQuestions = [
-  {
-    question: "Which of these is a synonym for 'happy'?",
-    options: ["Sad", "Joyful", "Angry", "Tired"],
-    answer: "Joyful",
-  },
-  {
-    question: "What is the past tense of 'go'?",
-    options: ["Goed", "Gone", "Went", "Going"],
-    answer: "Went",
-  },
-  {
-    question: "Choose the correct sentence:",
-    options: ["She don't like coffee.", "She doesn't likes coffee.", "She doesn't like coffee.", "She not like coffee."],
-    answer: "She doesn't like coffee.",
-  },
-  {
-    question: "The book is ___ the table.",
-    options: ["on", "in", "at", "with"],
-    answer: "on",
-  },
-  {
-    question: "What does 'to run into someone' mean?",
-    options: ["To physically collide with someone", "To meet someone by chance", "To dislike someone", "To run faster than someone"],
-    answer: "To meet someone by chance",
-  },
+    {
+        question: "Qual destas palavras é um sinônimo de 'happy' (feliz)?",
+        options: ["Sad", "Joyful", "Angry", "Tired"],
+        answer: "Joyful",
+    },
+    {
+        question: "Qual é o tempo passado do verbo 'go' (ir)?",
+        options: ["Goed", "Gone", "Went", "Going"],
+        answer: "Went",
+    },
+    {
+        question: "Escolha a frase correta:",
+        options: ["She don't like coffee.", "She doesn't likes coffee.", "She doesn't like coffee.", "She not like coffee."],
+        answer: "She doesn't like coffee.",
+    },
+    {
+        question: "Complete a frase: The book is ___ the table.",
+        options: ["on", "in", "at", "with"],
+        answer: "on",
+    },
+    {
+        question: "O que significa a expressão 'to run into someone'?",
+        options: ["Correr fisicamente em direção a alguém", "Encontrar alguém por acaso", "Não gostar de alguém", "Correr mais rápido que alguém"],
+        answer: "Encontrar alguém por acaso",
+    },
 ];
 
 
