@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { verifyPayment } from "@/ai/flows/verify-payment-flow";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 
 const paymentFormSchema = z.object({
   email: z.string().email({ message: "Por favor, insira um e-mail válido." }),
@@ -154,7 +155,7 @@ export default function SiteProfessorSergio() {
               {question.options.map((option) => (
                 <div key={option} className="flex items-center space-x-2">
                   <RadioGroupItem value={option} id={option} />
-                  <FormLabel htmlFor={option} className="font-normal text-base text-muted-foreground">{option}</FormLabel>
+                  <Label htmlFor={option} className="font-normal text-base text-muted-foreground">{option}</Label>
                 </div>
               ))}
             </RadioGroup>
@@ -515,4 +516,5 @@ export default function SiteProfessorSergio() {
     </div>
   );
 
+    
     
