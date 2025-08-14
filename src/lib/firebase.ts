@@ -13,23 +13,10 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-let app: FirebaseApp;
-let auth: Auth;
+// Padrão Singleton para garantir que o Firebase seja inicializado apenas uma vez.
+const app: FirebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
-// Verifica se já existe uma instância do Firebase; se não, a cria.
-// Este é o padrão "singleton" que previne reinicializações.
-if (getApps().length === 0) {
-    // Validação para garantir que a configuração não está vazia antes de inicializar.
-    if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
-        throw new Error("A configuração do Firebase está incompleta. Verifique seu arquivo .env.local e as variáveis NEXT_PUBLIC_.");
-    }
-    app = initializeApp(firebaseConfig);
-} else {
-    app = getApp();
-}
-
-// A instância de autenticação é obtida a partir do app.
-auth = getAuth(app);
+const auth: Auth = getAuth(app);
 
 // Exportamos as instâncias já inicializadas e garantidas.
 export { app, auth };

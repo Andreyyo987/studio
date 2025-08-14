@@ -20,10 +20,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
 
     useEffect(() => {
+        // O onAuthStateChanged lida com a inicialização e escuta as mudanças de estado.
+        // Ele garante que o código do Firebase só rode no cliente.
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             setUser(user);
             setLoading(false);
         });
+        
         // Cleanup subscription on unmount
         return () => unsubscribe();
     }, []);
