@@ -324,7 +324,6 @@ export default function SiteProfessorSergio() {
               </div>
             </div>
             <div className="relative h-64 w-64 mx-auto md:h-80 md:w-80 flex items-center justify-center bg-secondary rounded-full overflow-hidden shadow-lg">
-                <User className="h-32 w-32 text-primary" />
             </div>
           </div>
         </section>
@@ -430,5 +429,3 @@ export default function SiteProfessorSergio() {
     </div>
   );
 }
-
-    
