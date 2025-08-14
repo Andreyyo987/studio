@@ -13,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { verifyPayment } from "@/ai/flows/verify-payment-flow";
 import { useAuth } from "@/hooks/use-auth";
 import { useRouter } from "next/navigation";
+import type { User } from 'firebase/auth';
 
 
 const paymentFormSchema = z.object({
@@ -22,7 +23,9 @@ const paymentFormSchema = z.object({
 type PaymentFormValues = z.infer<typeof paymentFormSchema>;
 
 export default function PaymentPage() {
-    const { user, loading } = useAuth();
+    const [user, setUser] = useState<User | null>(null);
+    const [loading, setLoading] = useState(true);
+    const { user: authUser, loading: authLoading } = useAuth();
     const router = useRouter();
     const [paymentStep, setPaymentStep] = useState<'form' | 'verifying' | 'success'>('form');
     const { toast } = useToast();
@@ -36,13 +39,16 @@ export default function PaymentPage() {
     });
 
     useEffect(() => {
-        if (!loading && !user) {
+        setUser(authUser);
+        setLoading(authLoading);
+        
+        if (!authLoading && !authUser) {
             router.push('/login');
         }
-        if (user) {
-            form.setValue('email', user.email || '');
+        if (authUser) {
+            form.setValue('email', authUser.email || '');
         }
-    }, [user, loading, router, form]);
+    }, [authUser, authLoading, router, form]);
 
 
     async function onSubmit(data: PaymentFormValues) {
