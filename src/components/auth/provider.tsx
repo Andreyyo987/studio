@@ -20,12 +20,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            setUser(user);
+        // This check ensures that Firebase is only used on the client side.
+        if (typeof window !== "undefined") {
+            const unsubscribe = onAuthStateChanged(auth, (user) => {
+                setUser(user);
+                setLoading(false);
+            });
+            return () => unsubscribe();
+        } else {
             setLoading(false);
-        });
-
-        return () => unsubscribe();
+        }
     }, []);
 
     const signInWithGoogle = async () => {
@@ -53,5 +57,3 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         </AuthContext.Provider>
     );
 };
-
-    
