@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
              }
              setLoading(false);
         }
-    }, []);
+    }, [toast]);
 
     const handleAuthError = (error: any) => {
         console.error("Firebase Auth Error:", error.code, error.message);
