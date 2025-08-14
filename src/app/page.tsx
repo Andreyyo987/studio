@@ -14,6 +14,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/use-auth";
 import { useRouter } from "next/navigation";
+import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
@@ -263,30 +264,19 @@ export default function SiteProfessorSergio() {
                         Ele acredita que aprender um novo idioma é uma jornada de descobertas. Por isso, oferece um suporte próximo e individualizado, garantindo que cada aluno receba a atenção necessária para alcançar a fluência no seu próprio ritmo.
                     </p>
                 </div>
-                <div className="grid grid-cols-2 gap-6">
-                    <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
-                        <GraduationCap className="w-12 h-12 text-primary mb-4" />
-                        <h4 className="text-xl font-semibold text-card-foreground">Didática Moderna</h4>
-                        <p className="text-muted-foreground text-sm">Foco em conversação e situações práticas.</p>
-                    </div>
-                    <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
-                        <Heart className="w-12 h-12 text-primary mb-4" />
-                        <h4 className="text-xl font-semibold text-card-foreground">Ensino com Paixão</h4>
-                        <p className="text-muted-foreground text-sm">Mais que um professor, um guia dedicado.</p>
-                    </div>
-                    <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
-                        <MessageCircle className="w-12 h-12 text-primary mb-4" />
-                        <h4 className="text-xl font-semibold text-card-foreground">Suporte Direto</h4>
-                        <p className="text-muted-foreground text-sm">Tire dúvidas a qualquer hora via WhatsApp.</p>
-                    </div>
-                    <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
-                        <Sparkles className="w-12 h-12 text-primary mb-4" />
-                        <h4 className="text-xl font-semibold text-card-foreground">Resultados Reais</h4>
-                        <p className="text-muted-foreground text-sm">Evolução constante com feedback personalizado.</p>
-                    </div>
+                <div className="flex justify-center items-center">
+                    <Image
+                        src="https://storage.googleapis.com/studiogpt-interact-2024-dev.appspot.com/5f8b5f3a-7d4e-4e44-b0a3-00e9805d233c.jpg"
+                        alt="Foto do Professor Sérgio"
+                        width={350}
+                        height={350}
+                        className="rounded-full object-cover w-[250px] h-[250px] md:w-[350px] md:h-[350px] border-4 border-primary shadow-lg"
+                        data-ai-hint="profile picture"
+                    />
                 </div>
             </div>
         </section>
+
 
         {/* Sobre Mim */}
         <section id="sobre" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
@@ -412,5 +402,3 @@ export default function SiteProfessorSergio() {
       </footer>
     </div>
   );
-
-    
