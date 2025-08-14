@@ -2,7 +2,7 @@
 "use client";
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
-import { onAuthStateChanged, signOut as firebaseSignOut, signInWithPopup, GoogleAuthProvider, User } from 'firebase/auth';
+import { onAuthStateChanged, signOut as firebaseSignout, signInWithPopup, GoogleAuthProvider, User } from 'firebase/auth';
 import { getFirebaseInstances } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 
@@ -47,7 +47,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const signOut = async () => {
         const { auth } = getFirebaseInstances();
         try {
-            await firebaseSignOut(auth);
+            await firebaseSignout(auth);
             router.push('/');
         } catch (error) {
             console.error("Error signing out", error);
