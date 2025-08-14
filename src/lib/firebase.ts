@@ -2,9 +2,9 @@
 import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
 
-// This function ensures that Firebase is initialized only once.
+// This function ensures that Firebase is initialized only once and correctly.
 function getFirebaseInstances() {
-    // Check if any apps are already initialized
+    // Check if any apps are already initialized to prevent re-initialization
     if (getApps().length > 0) {
         const app = getApp();
         const auth = getAuth(app);
@@ -22,7 +22,7 @@ function getFirebaseInstances() {
       appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
     };
     
-    // This check ensures you've set up your .env file correctly.
+    // This check provides a clear error message if the config is not loaded.
     if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
         throw new Error("Firebase config is not loaded. Make sure you have a .env file with NEXT_PUBLIC_FIREBASE_... variables.");
     }
