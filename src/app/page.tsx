@@ -8,19 +8,14 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
-import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, Loader2, CheckCircle, GraduationCap, Heart, Sparkles, BrainCircuit } from 'lucide-react';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, BrainCircuit, GraduationCap, Heart, Sparkles, User } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
-import { verifyPayment } from "@/ai/flows/verify-payment-flow";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-
-const paymentFormSchema = z.object({
-  email: z.string().email({ message: "Por favor, insira um e-mail válido." }),
-});
-
-type PaymentFormValues = z.infer<typeof paymentFormSchema>;
+import { useAuth } from "@/hooks/use-auth";
+import { useRouter } from "next/navigation";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 const quizQuestions = [
     {
@@ -53,8 +48,9 @@ const quizQuestions = [
 
 export default function SiteProfessorSergio() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [paymentStep, setPaymentStep] = useState<'form' | 'verifying' | 'success'>('form');
   const { toast } = useToast();
+  const { user, loading, signOut } = useAuth();
+  const router = useRouter();
   
   // Quiz State
   const [isQuizOpen, setIsQuizOpen] = useState(false);
@@ -65,34 +61,13 @@ export default function SiteProfessorSergio() {
 
   const whatsappLink = "https://wa.me/5541996676177";
 
-  const form = useForm<PaymentFormValues>({
-    resolver: zodResolver(paymentFormSchema),
-    defaultValues: {
-      email: "",
-    },
-  });
-
-  async function onSubmit(data: PaymentFormValues) {
-    setPaymentStep('verifying');
-    try {
-      const result = await verifyPayment({ email: data.email });
-      if (result.success) {
-        setPaymentStep('success');
-        setTimeout(() => {
-          window.location.href = whatsappLink;
-        }, 3000);
-      } else {
-        throw new Error("Falha na verificação");
-      }
-    } catch (error) {
-      setPaymentStep('form');
-      toast({
-        title: "Erro na Verificação",
-        description: "Não foi possível verificar seu pagamento. Por favor, tente novamente ou entre em contato.",
-        variant: "destructive",
-      });
+  const handleAuthAction = () => {
+    if (user) {
+      router.push('/payment');
+    } else {
+      router.push('/login');
     }
-  }
+  };
 
   const handleNextQuestion = () => {
     if (selectedAnswer === quizQuestions[currentQuestionIndex].answer) {
@@ -170,118 +145,6 @@ export default function SiteProfessorSergio() {
   };
 
 
-  const renderPaymentScreen = () => {
-    switch (paymentStep) {
-      case 'verifying':
-        return (
-          <div className="text-center">
-            <Loader2 className="h-16 w-16 animate-spin text-primary mx-auto mb-6" />
-            <h2 className="text-3xl font-bold mb-4 text-primary">Verificando Pagamento...</h2>
-            <p className="text-muted-foreground">
-              Aguarde um momento, estamos confirmando sua inscrição.
-            </p>
-          </div>
-        );
-      case 'success':
-        return (
-          <div className="text-center">
-            <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-6" />
-            <h2 className="text-3xl font-bold mb-4 text-green-500">Pagamento Confirmado!</h2>
-            <p className="text-muted-foreground mb-4">
-              Você será redirecionado para o WhatsApp para iniciar suas aulas.
-            </p>
-            <p className="text-sm text-muted-foreground">Se não for redirecionado, <a href={whatsappLink} className="underline text-primary">clique aqui</a>.</p>
-          </div>
-        );
-      case 'form':
-      default:
-        return (
-          <>
-            <h2 className="text-3xl font-bold mb-2 text-primary">Quase lá!</h2>
-            <p className="mb-6 text-muted-foreground">
-              Para começar, faça o pagamento de <span className="font-bold">R$130,00</span> via Pix.
-            </p>
-
-            <div className="bg-secondary rounded-lg p-6 mb-6">
-              <p className="text-sm text-muted-foreground">Chave Pix (E-mail)</p>
-              <p className="text-xl font-semibold break-all text-card-foreground mt-1">
-                sergioschumacher.1604@gmail.com
-              </p>
-            </div>
-            
-            <p className="mb-6 text-muted-foreground">
-              Após o pagamento, preencha seu e-mail abaixo para validarmos sua matrícula.
-            </p>
-
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Seu E-mail</FormLabel>
-                      <FormControl>
-                        <Input placeholder="seuemail@exemplo.com" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <Button
-                  type="submit"
-                  className="w-full bg-green-600 hover:bg-green-700 text-white text-lg px-8 py-4 rounded-xl shadow-lg transition-transform transform hover:scale-105"
-                >
-                  Já Fiz o Pagamento - Validar Matrícula
-                </Button>
-              </form>
-            </Form>
-
-            <button
-              className="mt-6 text-muted-foreground hover:text-foreground transition-colors"
-              onClick={() => setPaymentStep('form')}
-            >
-              Voltar para página principal
-            </button>
-          </>
-        );
-    }
-  };
-
-
-  if (paymentStep !== 'form' && paymentStep !== 'verifying' && paymentStep !== 'success') { // Fallback to hide payment screen
-      // This state is managed by the buttons on the main page, so we don't need a public state for it.
-  }
-  
-  const showPayment = paymentStep !== 'form' || form.formState.isSubmitting;
-
-  const handleShowPayment = () => {
-    setPaymentStep('form');
-  }
-
-  const handleHidePayment = () => {
-    setPaymentStep('idle' as any); // A bit of a hack to hide the screen
-  }
-
-  if (paymentStep === 'form' || paymentStep === 'verifying' || paymentStep === 'success') {
-     return (
-        <div className="min-h-screen flex flex-col items-center justify-center p-6 text-foreground font-body bg-background">
-            <div className="w-full max-w-md bg-card rounded-2xl shadow-2xl p-8">
-                {renderPaymentScreen()}
-                 {(paymentStep === 'form') && (
-                    <button
-                        className="mt-6 w-full text-center text-muted-foreground hover:text-foreground transition-colors"
-                        onClick={handleHidePayment}
-                    >
-                        Voltar para página principal
-                    </button>
-                )}
-            </div>
-        </div>
-     );
-  }
-
-
   const testimonials = [
     { name: 'Ana', text: 'As aulas são muito dinâmicas e o professor é super atencioso. Meu inglês melhorou muito!', stars: 5 },
     { name: 'João', text: 'Excelente método! Consigo aprender no meu ritmo e tirar todas as dúvidas pelo WhatsApp.', stars: 5 },
@@ -300,13 +163,41 @@ export default function SiteProfessorSergio() {
           <a href="#planos" className="text-muted-foreground hover:text-primary transition-colors">Plano</a>
           <a href="#depoimentos" className="text-muted-foreground hover:text-primary transition-colors">Depoimentos</a>
           <a href="#faq" className="text-muted-foreground hover:text-primary transition-colors">FAQ</a>
-          <Button 
-            size="sm"
-            className="bg-primary text-primary-foreground hover:bg-primary/90"
-            onClick={() => window.location.href = whatsappLink}
-           >
-            Contato
-           </Button>
+          {loading ? (
+             <div className="h-9 w-24 bg-muted rounded-md animate-pulse" />
+          ) : user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={user.photoURL!} alt={user.displayName!} />
+                    <AvatarFallback><User/></AvatarFallback>
+                  </Avatar>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuItem disabled>
+                  <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">{user.displayName}</p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                      {user.email}
+                    </p>
+                  </div>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => signOut()}>
+                  Sair
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Button 
+              size="sm"
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+              onClick={() => router.push('/login')}
+             >
+              Login / Cadastrar
+             </Button>
+          )}
         </nav>
         <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-foreground p-2 z-50">
           {menuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -320,7 +211,13 @@ export default function SiteProfessorSergio() {
               <a href="#planos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Plano</a>
               <a href="#depoimentos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Depoimentos</a>
               <a href="#faq" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>FAQ</a>
-              <a href="#contato" className="block text-center hover:text-primary" onClick={() => window.location.href = whatsappLink}>Contato</a>
+               {loading ? (
+                <div className="h-9 w-24 bg-muted rounded-md animate-pulse" />
+              ) : user ? (
+                 <a href="#" className="block text-center hover:text-primary" onClick={() => {signOut(); setMenuOpen(false);}}>Sair</a>
+              ) : (
+                <a href="/login" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Login</a>
+              )}
           </div>
       </div>
 
@@ -338,7 +235,7 @@ export default function SiteProfessorSergio() {
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button
                 className="bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg transform hover:scale-105 transition-transform"
-                onClick={handleShowPayment}
+                onClick={handleAuthAction}
               >
                 Quero Começar Agora!
               </Button>
@@ -356,39 +253,39 @@ export default function SiteProfessorSergio() {
 
         {/* Conheça o Professor */}
         <section id="conheca" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
-          <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <h3 className="text-3xl font-bold text-card-foreground">Conheça o Professor</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Com anos de experiência e uma paixão contagiante por ensinar, o Professor Sérgio desenvolveu um método que vai além da gramática. O foco é na comunicação real, preparando você para usar o inglês com confiança em qualquer situação.
-              </p>
-              <p className="text-muted-foreground leading-relaxed">
-                Ele acredita que aprender um novo idioma é uma jornada de descobertas. Por isso, oferece um suporte próximo e individualizado, garantindo que cada aluno receba a atenção necessária para alcançar a fluência no seu próprio ritmo.
-              </p>
+            <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                <div className="space-y-6">
+                    <h3 className="text-3xl font-bold text-card-foreground">Conheça o Professor Sérgio</h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                        Com anos de experiência e uma paixão contagiante por ensinar, o Professor Sérgio desenvolveu um método que vai além da gramática. O foco é na comunicação real, preparando você para usar o inglês com confiança em qualquer situação.
+                    </p>
+                    <p className="text-muted-foreground leading-relaxed">
+                        Ele acredita que aprender um novo idioma é uma jornada de descobertas. Por isso, oferece um suporte próximo e individualizado, garantindo que cada aluno receba a atenção necessária para alcançar a fluência no seu próprio ritmo.
+                    </p>
+                </div>
+                <div className="grid grid-cols-2 gap-6">
+                    <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                        <GraduationCap className="w-12 h-12 text-primary mb-4" />
+                        <h4 className="text-xl font-semibold text-card-foreground">Didática Moderna</h4>
+                        <p className="text-muted-foreground text-sm">Foco em conversação e situações práticas.</p>
+                    </div>
+                    <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                        <Heart className="w-12 h-12 text-primary mb-4" />
+                        <h4 className="text-xl font-semibold text-card-foreground">Ensino com Paixão</h4>
+                        <p className="text-muted-foreground text-sm">Mais que um professor, um guia dedicado.</p>
+                    </div>
+                    <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                        <MessageCircle className="w-12 h-12 text-primary mb-4" />
+                        <h4 className="text-xl font-semibold text-card-foreground">Suporte Direto</h4>
+                        <p className="text-muted-foreground text-sm">Tire dúvidas a qualquer hora via WhatsApp.</p>
+                    </div>
+                    <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                        <Sparkles className="w-12 h-12 text-primary mb-4" />
+                        <h4 className="text-xl font-semibold text-card-foreground">Resultados Reais</h4>
+                        <p className="text-muted-foreground text-sm">Evolução constante com feedback personalizado.</p>
+                    </div>
+                </div>
             </div>
-            <div className="grid grid-cols-2 gap-6">
-              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
-                  <GraduationCap className="w-12 h-12 text-primary mb-4" />
-                  <h4 className="text-xl font-semibold text-card-foreground">Didática Moderna</h4>
-                  <p className="text-muted-foreground text-sm">Foco em conversação e situações práticas.</p>
-              </div>
-              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
-                  <Heart className="w-12 h-12 text-primary mb-4" />
-                  <h4 className="text-xl font-semibold text-card-foreground">Ensino com Paixão</h4>
-                  <p className="text-muted-foreground text-sm">Mais que um professor, um guia dedicado.</p>
-              </div>
-              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
-                  <MessageCircle className="w-12 h-12 text-primary mb-4" />
-                  <h4 className="text-xl font-semibold text-card-foreground">Suporte Direto</h4>
-                  <p className="text-muted-foreground text-sm">Tire dúvidas a qualquer hora via WhatsApp.</p>
-              </div>
-              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
-                  <Sparkles className="w-12 h-12 text-primary mb-4" />
-                  <h4 className="text-xl font-semibold text-card-foreground">Resultados Reais</h4>
-                  <p className="text-muted-foreground text-sm">Evolução constante com feedback personalizado.</p>
-              </div>
-            </div>
-          </div>
         </section>
 
         {/* Sobre Mim */}
@@ -431,7 +328,7 @@ export default function SiteProfessorSergio() {
               </ul>
               <Button
                 className="w-full bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg"
-                onClick={handleShowPayment}
+                onClick={handleAuthAction}
               >
                 Assinar o Plano
               </Button>
@@ -505,7 +402,7 @@ export default function SiteProfessorSergio() {
               <p className="mb-8 text-muted-foreground">Clique no botão abaixo para assinar o plano e começar suas aulas de inglês diretamente pelo WhatsApp.</p>
               <Button
                 className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl shadow-lg text-lg"
-                onClick={handleShowPayment}
+                onClick={handleAuthAction}
               >
                 <MessageCircle className="mr-2" /> Assinar o Plano
               </Button>
@@ -516,5 +413,4 @@ export default function SiteProfessorSergio() {
     </div>
   );
 
-    
     
