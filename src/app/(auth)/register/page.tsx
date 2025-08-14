@@ -92,15 +92,15 @@ export default function RegisterPage() {
                                 </FormItem>
                             )}
                         />
+                        <Button 
+                            type="submit"
+                            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 mt-4 !m-0"
+                            >
+                            <UserPlus className="mr-2" />
+                            Cadastrar e ir para o pagamento
+                        </Button>
                     </form>
                 </Form>
-
-                <Button 
-                    className="w-full bg-primary text-primary-foreground hover:bg-primary/90 mt-8"
-                    onClick={signInWithGoogle}>
-                    <Chrome className="mr-2" />
-                    Cadastrar com o Google
-                </Button>
                 <p className="mt-6 text-center text-sm text-muted-foreground">
                     Já tem uma conta?{' '}
                     <Link href="/login" className="font-semibold text-primary hover:underline">
@@ -111,5 +111,4 @@ export default function RegisterPage() {
         </div>
     );
 }
-
     
