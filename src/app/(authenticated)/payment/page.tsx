@@ -40,8 +40,8 @@ export default function PaymentPage() {
         if (!loading && !user) {
             router.push('/login');
         }
-        if (user) {
-            form.setValue('email', user.email || '');
+        if (user && user.email) {
+            form.setValue('email', user.email);
         }
     }, [user, loading, router, form]);
 
@@ -162,4 +162,3 @@ export default function PaymentPage() {
         </div>
     );
 }
-    

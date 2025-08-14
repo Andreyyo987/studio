@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
 
     useEffect(() => {
-        // A inicialização do Firebase é garantida aqui, no lado do cliente.
+        // Firebase is initialized here, on the client side, ensuring env vars are loaded.
         const { auth } = getFirebaseInstances();
 
         const unsubscribe = onAuthStateChanged(auth, (user) => {

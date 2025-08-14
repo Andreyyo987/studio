@@ -5,11 +5,11 @@ import { getAuth, type Auth } from "firebase/auth";
 let app: FirebaseApp;
 let auth: Auth;
 
-// This function ensures that Firebase is initialized only once, and only when needed.
+// This function ensures that Firebase is initialized only once.
 function getFirebaseInstances() {
     if (getApps().length === 0) {
-        // As variáveis de ambiente são lidas aqui para formar a configuração.
-        // É crucial que elas existam no arquivo .env e comecem com NEXT_PUBLIC_.
+        // It's crucial that these env vars exist in your .env file
+        // and start with NEXT_PUBLIC_ to be available on the client side.
         const firebaseConfig = {
           apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
           authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -19,7 +19,7 @@ function getFirebaseInstances() {
           appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
         };
         
-        // Verifica se a configuração foi carregada corretamente antes de inicializar.
+        // This check ensures you've set up your .env file correctly.
         if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
             throw new Error("Firebase config is not loaded. Make sure you have a .env file with NEXT_PUBLIC_FIREBASE_... variables.");
         }
