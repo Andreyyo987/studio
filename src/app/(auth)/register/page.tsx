@@ -12,6 +12,7 @@ import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 const registerFormSchema = z.object({
   name: z.string().min(3, { message: "O nome deve ter pelo menos 3 caracteres." }),
@@ -22,8 +23,9 @@ type RegisterFormValues = z.infer<typeof registerFormSchema>;
 
 
 export default function RegisterPage() {
-    const { user, signInWithGoogle, loading } = useAuth();
+    const { user, loading } = useAuth();
     const router = useRouter();
+    const { toast } = useToast();
 
     const form = useForm<RegisterFormValues>({
         resolver: zodResolver(registerFormSchema),
@@ -47,10 +49,14 @@ export default function RegisterPage() {
         );
     }
     
-    // We are not really submitting the form, just using Google Auth
-    // The form is just for show, to match the user's request.
-    const onSubmit = async () => {
-        await signInWithGoogle();
+    // This form is for display purposes. The actual account creation happens
+    // via Google Sign-In on the login page.
+    const onSubmit = () => {
+        toast({
+            title: "Cadastro Iniciado",
+            description: "Para finalizar, faça login com o Google na próxima tela.",
+        });
+        router.push('/login');
     };
     
     return (
@@ -61,7 +67,7 @@ export default function RegisterPage() {
                 </div>
                 <h1 className="text-2xl font-bold text-primary mb-2">Crie sua Conta</h1>
                 <p className="text-muted-foreground mb-8">
-                    Preencha seus dados para começar a aprender.
+                    Preencha seus dados para começar. A conta será criada via Google.
                 </p>
 
                 <Form {...form}>
@@ -94,7 +100,7 @@ export default function RegisterPage() {
                         />
                         <Button 
                             type="submit"
-                            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 mt-4 !m-0"
+                            className="w-full bg-primary text-primary-foreground hover:bg-primary/90 mt-4"
                             >
                             Cadastrar
                         </Button>
