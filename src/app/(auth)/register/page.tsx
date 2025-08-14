@@ -2,10 +2,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { useAuth } from '@/hooks/use-auth';
-import { Chrome, UserPlus } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -13,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
+import { UserPlus } from 'lucide-react';
 
 const registerFormSchema = z.object({
   name: z.string().min(3, { message: "O nome deve ter pelo menos 3 caracteres." }),
@@ -23,7 +21,6 @@ type RegisterFormValues = z.infer<typeof registerFormSchema>;
 
 
 export default function RegisterPage() {
-    const { user, loading } = useAuth();
     const router = useRouter();
     const { toast } = useToast();
 
@@ -34,20 +31,6 @@ export default function RegisterPage() {
             email: "",
         },
     });
-
-    useEffect(() => {
-        if (user) {
-            router.push('/payment');
-        }
-    }, [user, router]);
-
-    if (loading || user) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-background">
-                 <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-            </div>
-        );
-    }
     
     // This form is for display purposes. The actual account creation happens
     // via Google Sign-In on the login page.
