@@ -2,7 +2,7 @@
 "use client";
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
-import { onAuthStateChanged, signOut as firebaseSignout, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, User } from 'firebase/auth';
+import { onAuthStateChanged, signOut as firebaseSignout, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, User, type Auth } from 'firebase/auth';
 import { getFirebaseInstances } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 import { useToast } from "@/hooks/use-toast";
@@ -22,21 +22,33 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
+    const [auth, setAuth] = useState<Auth | null>(null);
     const router = useRouter();
     const { toast } = useToast();
-
+    
     useEffect(() => {
-        try {
-            const { auth } = getFirebaseInstances();
-            const unsubscribe = onAuthStateChanged(auth, (user) => {
+        const firebaseConfig = {
+            apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+            authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+            projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+            storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+            messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+            appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+        };
+
+        if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+            const { auth: authInstance } = getFirebaseInstances(firebaseConfig);
+            setAuth(authInstance);
+
+            const unsubscribe = onAuthStateChanged(authInstance, (user) => {
                 setUser(user);
                 setLoading(false);
             });
             
             return () => unsubscribe();
-        } catch (error) {
-            console.error("Falha ao inicializar Firebase Auth:", error);
-            setLoading(false);
+        } else {
+             console.error("Firebase config is missing. Make sure .env is set up correctly.");
+             setLoading(false);
         }
     }, []);
 
@@ -81,7 +93,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const signIn = async (email: string, pass: string) => {
-        const { auth } = getFirebaseInstances();
+        if (!auth) return;
         setLoading(true);
         try {
             await signInWithEmailAndPassword(auth, email, pass);
@@ -94,7 +106,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
     
     const signInWithGoogle = async () => {
-        const { auth } = getFirebaseInstances();
+        if (!auth) return;
         const provider = new GoogleAuthProvider();
         setLoading(true);
         try {
@@ -108,7 +120,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const signUp = async (email: string, pass: string) => {
-        const { auth } = getFirebaseInstances();
+        if (!auth) return;
         setLoading(true);
         try {
             await createUserWithEmailAndPassword(auth, email, pass);
@@ -121,7 +133,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const signOut = async () => {
-        const { auth } = getFirebaseInstances();
+        if (!auth) return;
         try {
             await firebaseSignout(auth);
             router.push('/');
@@ -131,7 +143,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
     
     const sendPasswordReset = async (email: string) => {
-        const { auth } = getFirebaseInstances();
+        if (!auth) return;
         try {
             await sendPasswordResetEmail(auth, email);
             toast({
