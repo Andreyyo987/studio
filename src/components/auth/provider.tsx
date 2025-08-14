@@ -26,13 +26,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const { toast } = useToast();
 
     useEffect(() => {
-        const { auth } = getFirebaseInstances();
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            setUser(user);
+        try {
+            const { auth } = getFirebaseInstances();
+            const unsubscribe = onAuthStateChanged(auth, (user) => {
+                setUser(user);
+                setLoading(false);
+            });
+            
+            return () => unsubscribe();
+        } catch (error) {
+            console.error("Falha ao inicializar Firebase Auth:", error);
             setLoading(false);
-        });
-        
-        return () => unsubscribe();
+        }
     }, []);
 
     const handleAuthError = (error: any) => {
@@ -61,6 +66,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
              case 'auth/popup-closed-by-user':
                 title = "Login cancelado";
                 description = "A janela de login com o Google foi fechada antes da conclusão.";
+                break;
+            case 'auth/configuration-not-found':
+                title = "Erro de Configuração";
+                description = "A configuração do Firebase não foi encontrada. Verifique as chaves no arquivo .env.";
                 break;
         }
 
