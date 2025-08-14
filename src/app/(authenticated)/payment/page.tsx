@@ -23,9 +23,7 @@ const paymentFormSchema = z.object({
 type PaymentFormValues = z.infer<typeof paymentFormSchema>;
 
 export default function PaymentPage() {
-    const [user, setUser] = useState<User | null>(null);
-    const [loading, setLoading] = useState(true);
-    const { user: authUser, loading: authLoading } = useAuth();
+    const { user, loading } = useAuth();
     const router = useRouter();
     const [paymentStep, setPaymentStep] = useState<'form' | 'verifying' | 'success'>('form');
     const { toast } = useToast();
@@ -39,16 +37,13 @@ export default function PaymentPage() {
     });
 
     useEffect(() => {
-        setUser(authUser);
-        setLoading(authLoading);
-        
-        if (!authLoading && !authUser) {
+        if (!loading && !user) {
             router.push('/login');
         }
-        if (authUser) {
-            form.setValue('email', authUser.email || '');
+        if (user) {
+            form.setValue('email', user.email || '');
         }
-    }, [authUser, authLoading, router, form]);
+    }, [user, loading, router, form]);
 
 
     async function onSubmit(data: PaymentFormValues) {
