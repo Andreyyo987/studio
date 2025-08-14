@@ -2,7 +2,7 @@
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
 import { onAuthStateChanged, signOut as firebaseSignOut, signInWithPopup, GoogleAuthProvider, User } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { getFirebaseInstances } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 
 interface AuthContextType {
@@ -20,8 +20,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
 
     useEffect(() => {
-        // O onAuthStateChanged lida com a inicialização e escuta as mudanças de estado.
-        // Ele garante que o código do Firebase só rode no cliente.
+        // A inicialização do Firebase é chamada aqui para garantir que ocorra no lado do cliente.
+        const { auth } = getFirebaseInstances();
+
         const unsubscribe = onAuthStateChanged(auth, (user) => {
             setUser(user);
             setLoading(false);
@@ -32,6 +33,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }, []);
 
     const signInWithGoogle = async () => {
+        const { auth } = getFirebaseInstances();
         const provider = new GoogleAuthProvider();
         try {
             await signInWithPopup(auth, provider);
@@ -42,6 +44,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const signOut = async () => {
+        const { auth } = getFirebaseInstances();
         try {
             await firebaseSignOut(auth);
             router.push('/');
