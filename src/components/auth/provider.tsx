@@ -1,3 +1,4 @@
+
 "use client";
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
@@ -20,7 +21,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const router = useRouter();
 
     useEffect(() => {
-        // A inicialização do Firebase é chamada aqui para garantir que ocorra no lado do cliente.
+        // A inicialização do Firebase é garantida aqui, no lado do cliente.
         const { auth } = getFirebaseInstances();
 
         const unsubscribe = onAuthStateChanged(auth, (user) => {
