@@ -27,17 +27,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const { toast } = useToast();
     
     useEffect(() => {
-        const firebaseConfig = {
-            apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-            authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-            projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-            storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-            messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-            appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-        };
-
-        if (firebaseConfig.apiKey && firebaseConfig.projectId) {
-            const { auth: authInstance } = getFirebaseInstances(firebaseConfig);
+        try {
+            const { auth: authInstance } = getFirebaseInstances();
             setAuth(authInstance);
 
             const unsubscribe = onAuthStateChanged(authInstance, (user) => {
@@ -46,8 +37,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             });
             
             return () => unsubscribe();
-        } else {
-             console.error("Firebase config is missing. Make sure .env is set up correctly.");
+        } catch (error: any) {
+             console.error("Firebase initialization error:", error.message);
+             // Exibe um toast de erro se a configuração do .env estiver faltando
+             if (error.message.includes("Firebase config is missing")) {
+                toast({
+                    title: "Erro de Configuração",
+                    description: "A configuração do Firebase não foi encontrada. Verifique as chaves no arquivo .env.",
+                    variant: "destructive",
+                });
+             }
              setLoading(false);
         }
     }, []);
