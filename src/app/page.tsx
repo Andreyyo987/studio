@@ -8,7 +8,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
-import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, BrainCircuit, GraduationCap, Heart, Sparkles, User, LogIn, UserPlus } from 'lucide-react';
+import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, BrainCircuit, GraduationCap, Heart, Sparkles, User, LogIn, UserPlus, CreditCard, LogOut } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -299,6 +299,35 @@ export default function SiteProfessorSergio() {
             </div>
           </div>
         </section>
+
+        {/* Conheça o Professor */}
+        <section id="sobre-mim" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
+          <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-8 items-center">
+            <div className="md:col-span-2">
+              <h3 className="text-3xl font-bold text-card-foreground mb-4">Sobre o Professor Sérgio</h3>
+              <p className="text-muted-foreground mb-4">
+                Com mais de 5 anos de experiência, sou apaixonado por descomplicar o inglês e ajudar meus alunos a atingirem a fluência. Minha metodologia é focada na prática e em situações reais, para que você aprenda de forma natural e confiante.
+              </p>
+              <div className="flex space-x-6 text-muted-foreground">
+                  <div className="flex items-center space-x-2">
+                      <GraduationCap className="h-6 w-6 text-primary" />
+                      <span>+5 anos de experiência</span>
+                  </div>
+                   <div className="flex items-center space-x-2">
+                      <Heart className="h-6 w-6 text-primary" />
+                      <span>Metodologia humanizada</span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                      <Sparkles className="h-6 w-6 text-primary" />
+                      <span>Foco em conversação</span>
+                  </div>
+              </div>
+            </div>
+            <div className="relative h-64 w-64 mx-auto md:h-80 md:w-80 flex items-center justify-center bg-secondary rounded-full overflow-hidden shadow-lg">
+                <User className="h-32 w-32 text-primary" />
+            </div>
+          </div>
+        </section>
         
         {/* Planos */}
         <section id="planos" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
@@ -400,5 +429,6 @@ export default function SiteProfessorSergio() {
       </footer>
     </div>
   );
+}
 
     
