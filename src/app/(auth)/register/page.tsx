@@ -96,8 +96,7 @@ export default function RegisterPage() {
                             type="submit"
                             className="w-full bg-primary text-primary-foreground hover:bg-primary/90 mt-4 !m-0"
                             >
-                            <UserPlus className="mr-2" />
-                            Cadastrar e ir para o pagamento
+                            Cadastrar
                         </Button>
                     </form>
                 </Form>
