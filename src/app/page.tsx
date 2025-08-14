@@ -8,7 +8,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
-import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, BrainCircuit, GraduationCap, Heart, Sparkles, User } from 'lucide-react';
+import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, BrainCircuit, GraduationCap, Heart, Sparkles, User, LogIn, UserPlus } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -16,7 +16,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useRouter } from "next/navigation";
 import Image from 'next/image';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 const quizQuestions = [
     {
@@ -66,7 +66,7 @@ export default function SiteProfessorSergio() {
     if (user) {
       router.push('/payment');
     } else {
-      router.push('/login');
+      router.push('/register');
     }
   };
 
@@ -185,19 +185,39 @@ export default function SiteProfessorSergio() {
                     </p>
                   </div>
                 </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => router.push('/payment')}>
+                  <CreditCard className="mr-2 h-4 w-4" />
+                  <span>Pagamento</span>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => signOut()}>
+                   <LogOut className="mr-2 h-4 w-4" />
                   Sair
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button 
-              size="sm"
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
-              onClick={() => router.push('/login')}
-             >
-              Login / Cadastrar
-             </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button 
+                  size="sm"
+                  className="bg-primary text-primary-foreground hover:bg-primary/90"
+                 >
+                   Acessar
+                 </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-48" align="end" forceMount>
+                 <DropdownMenuItem onClick={() => router.push('/login')}>
+                    <LogIn className="mr-2 h-4 w-4" />
+                    <span>Login</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => router.push('/register')}>
+                    <UserPlus className="mr-2 h-4 w-4" />
+                    <span>Cadastrar</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           )}
         </nav>
         <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden text-foreground p-2 z-50">
@@ -206,18 +226,22 @@ export default function SiteProfessorSergio() {
       </header>
 
       {/* Mobile Menu */}
-      <div className={`fixed inset-0 bg-background/95 z-40 transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out md:hidden`}>
+       <div className={`fixed inset-0 bg-background/95 z-40 transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out md:hidden`}>
           <div className="flex flex-col items-center justify-center h-full space-y-8 text-foreground text-2xl">
               <a href="#sobre" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Sobre</a>
               <a href="#planos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Plano</a>
               <a href="#depoimentos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Depoimentos</a>
               <a href="#faq" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>FAQ</a>
+              <DropdownMenuSeparator />
                {loading ? (
                 <div className="h-9 w-24 bg-muted rounded-md animate-pulse" />
               ) : user ? (
                  <a href="#" className="block text-center hover:text-primary" onClick={() => {signOut(); setMenuOpen(false);}}>Sair</a>
               ) : (
-                <a href="/login" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Login</a>
+                <>
+                    <a href="/login" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Login</a>
+                    <a href="/register" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Cadastrar</a>
+                </>
               )}
           </div>
       </div>
@@ -251,32 +275,6 @@ export default function SiteProfessorSergio() {
             </div>
           </div>
         </section>
-
-        {/* Conheça o Professor */}
-        <section id="conheca" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
-            <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-                <div className="space-y-6">
-                    <h3 className="text-3xl font-bold text-card-foreground">Conheça o Professor Sérgio</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                        Com anos de experiência e uma paixão contagiante por ensinar, o Professor Sérgio desenvolveu um método que vai além da gramática. O foco é na comunicação real, preparando você para usar o inglês com confiança em qualquer situação.
-                    </p>
-                    <p className="text-muted-foreground leading-relaxed">
-                        Ele acredita que aprender um novo idioma é uma jornada de descobertas. Por isso, oferece um suporte próximo e individualizado, garantindo que cada aluno receba a atenção necessária para alcançar a fluência no seu próprio ritmo.
-                    </p>
-                </div>
-                <div className="flex justify-center items-center">
-                    <Image
-                        src="https://storage.googleapis.com/studiogpt-interact-2024-dev.appspot.com/5f8b5f3a-7d4e-4e44-b0a3-00e9805d233c.jpg"
-                        alt="Foto do Professor Sérgio"
-                        width={350}
-                        height={350}
-                        className="rounded-full object-cover w-[250px] h-[250px] md:w-[350px] md:h-[350px] border-4 border-primary shadow-lg"
-                        data-ai-hint="profile picture"
-                    />
-                </div>
-            </div>
-        </section>
-
 
         {/* Sobre Mim */}
         <section id="sobre" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
@@ -402,3 +400,5 @@ export default function SiteProfessorSergio() {
       </footer>
     </div>
   );
+
+    

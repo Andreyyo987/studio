@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -5,6 +6,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { Chrome } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import Link from 'next/link';
 
 export default function LoginPage() {
     const { user, signInWithGoogle, loading } = useAuth();
@@ -37,6 +39,12 @@ export default function LoginPage() {
                     <Chrome className="mr-2" />
                     Entrar com o Google
                 </Button>
+                 <p className="mt-6 text-center text-sm text-muted-foreground">
+                    Não tem uma conta?{' '}
+                    <Link href="/register" className="font-semibold text-primary hover:underline">
+                        Cadastre-se
+                    </Link>
+                </p>
             </div>
         </div>
     );
