@@ -44,6 +44,81 @@ const quizQuestions = [
         options: ["Correr fisicamente em direção a alguém", "Encontrar alguém por acaso", "Não gostar de alguém", "Correr mais rápido que alguém"],
         answer: "Encontrar alguém por acaso",
     },
+    {
+        question: "Qual palavra significa 'gato' em inglês?",
+        options: ["Dog", "Bird", "Cat", "Fish"],
+        answer: "Cat",
+    },
+    {
+        question: "Como se diz 'bom dia' em inglês?",
+        options: ["Good night", "Good afternoon", "Good morning", "Goodbye"],
+        answer: "Good morning",
+    },
+    {
+        question: "Qual número vem depois de 'nine'?",
+        options: ["Seven", "Eight", "Ten", "Eleven"],
+        answer: "Ten",
+    },
+    {
+        question: "O que significa 'red'?",
+        options: ["Azul", "Verde", "Amarelo", "Vermelho"],
+        answer: "Vermelho",
+    },
+    {
+        question: "Complete a frase: I ___ a student.",
+        options: ["is", "are", "am", "be"],
+        answer: "am",
+    },
+    {
+        question: "Qual destes é um dia da semana?",
+        options: ["January", "Monday", "Summer", "Hour"],
+        answer: "Monday",
+    },
+    {
+        question: "Como se escreve 'água' em inglês?",
+        options: ["Weather", "Water", "Wave", "Watch"],
+        answer: "Water",
+    },
+    {
+        question: "Qual é o plural de 'child'?",
+        options: ["Childs", "Childrens", "Children", "Childes"],
+        answer: "Children",
+    },
+    {
+        question: "Qual é o oposto de 'big'?",
+        options: ["Large", "Small", "Tall", "Wide"],
+        answer: "Small",
+    },
+    {
+        question: "Qual frase está no futuro?",
+        options: ["I eat pizza.", "I ate pizza.", "I will eat pizza.", "I am eating pizza."],
+        answer: "I will eat pizza.",
+    },
+    {
+        question: "O que significa 'Thank you'?",
+        options: ["Por favor", "Com licença", "De nada", "Obrigado"],
+        answer: "Obrigado",
+    },
+    {
+        question: "Qual destes animais pode voar?",
+        options: ["Lion", "Bird", "Snake", "Shark"],
+        answer: "Bird",
+    },
+    {
+        question: "Como se diz 'livro' em inglês?",
+        options: ["Book", "Note", "Page", "Letter"],
+        answer: "Book",
+    },
+    {
+        question: "Qual é a cor do céu em um dia claro?",
+        options: ["Green", "Black", "Blue", "Brown"],
+        answer: "Blue",
+    },
+    {
+        question: "Complete a frase: 'An apple ___ a day keeps the doctor away.'",
+        options: ["is", "a", "an", "the"],
+        answer: "a",
+    }
 ];
 
 const kiwifyLink = "https://pay.kiwify.com.br/jYUIzT7";
