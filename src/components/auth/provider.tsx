@@ -2,7 +2,7 @@
 "use client";
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
-import { onAuthStateChanged, signOut as firebaseSignout, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, User, type Auth } from 'firebase/auth';
+import { onAuthStateChanged, signOut as firebaseSignout, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, User, updateProfile, type Auth } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 import { useToast } from "@/hooks/use-toast";
@@ -11,7 +11,7 @@ interface AuthContextType {
     user: User | null;
     loading: boolean;
     signIn: (email: string, pass: string) => Promise<void>;
-    signUp: (email: string, pass: string) => Promise<void>;
+    signUp: (email: string, pass: string, name: string) => Promise<void>;
     signOut: () => Promise<void>;
     sendPasswordReset: (email: string) => Promise<void>;
     signInWithGoogle: () => Promise<void>;
@@ -79,7 +79,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const signIn = async (email: string, pass: string) => {
-        if (!auth) return;
         setLoading(true);
         try {
             await signInWithEmailAndPassword(auth, email, pass);
@@ -92,14 +91,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
     
     const signInWithGoogle = async () => {
-        if (!auth) {
-            toast({
-                title: "Erro de Configuração",
-                description: "A configuração do Firebase não está disponível.",
-                variant: "destructive",
-            });
-            return;
-        }
         const provider = new GoogleAuthProvider();
         setLoading(true);
         try {
@@ -112,11 +103,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
     };
 
-    const signUp = async (email: string, pass: string) => {
-        if (!auth) return;
+    const signUp = async (email: string, pass: string, name: string) => {
         setLoading(true);
         try {
-            await createUserWithEmailAndPassword(auth, email, pass);
+            const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+            await updateProfile(userCredential.user, { displayName: name });
+            setUser(userCredential.user); // Manually update user state
             router.push('/payment');
         } catch (error) {
             handleAuthError(error);
@@ -126,7 +118,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
 
     const signOut = async () => {
-        if (!auth) return;
         try {
             await firebaseSignout(auth);
             router.push('/');
@@ -136,7 +127,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
     
     const sendPasswordReset = async (email: string) => {
-        if (!auth) return;
         try {
             await sendPasswordResetEmail(auth, email);
             toast({

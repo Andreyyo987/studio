@@ -9,12 +9,14 @@ import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import Link from 'next/link';
-import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/hooks/use-auth';
 import { UserPlus } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 const registerFormSchema = z.object({
   name: z.string().min(3, { message: "O nome deve ter pelo menos 3 caracteres." }),
   email: z.string().email({ message: "Por favor, insira um e-mail válido." }),
+  password: z.string().min(6, { message: "A senha deve ter pelo menos 6 caracteres." }),
 });
 
 type RegisterFormValues = z.infer<typeof registerFormSchema>;
@@ -22,6 +24,7 @@ type RegisterFormValues = z.infer<typeof registerFormSchema>;
 
 export default function RegisterPage() {
     const router = useRouter();
+    const { signUp } = useAuth();
     const { toast } = useToast();
 
     const form = useForm<RegisterFormValues>({
@@ -29,17 +32,12 @@ export default function RegisterPage() {
         defaultValues: {
             name: "",
             email: "",
+            password: "",
         },
     });
     
-    // This form is for display purposes. The actual account creation happens
-    // via Google Sign-In on the login page.
-    const onSubmit = () => {
-        toast({
-            title: "Cadastro Iniciado",
-            description: "Para finalizar, faça login com o Google na próxima tela.",
-        });
-        router.push('/login');
+    const onSubmit = async (data: RegisterFormValues) => {
+        await signUp(data.email, data.password, data.name);
     };
     
     return (
@@ -50,7 +48,7 @@ export default function RegisterPage() {
                 </div>
                 <h1 className="text-2xl font-bold text-primary mb-2">Crie sua Conta</h1>
                 <p className="text-muted-foreground mb-8">
-                    Preencha seus dados para começar. A conta será criada via Google.
+                    Preencha seus dados para começar.
                 </p>
 
                 <Form {...form}>
@@ -81,11 +79,25 @@ export default function RegisterPage() {
                                 </FormItem>
                             )}
                         />
+                        <FormField
+                            control={form.control}
+                            name="password"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Crie uma Senha</FormLabel>
+                                    <FormControl>
+                                        <Input type="password" placeholder="Mínimo 6 caracteres" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
                         <Button 
                             type="submit"
                             className="w-full bg-primary text-primary-foreground hover:bg-primary/90 mt-4"
+                            disabled={form.formState.isSubmitting}
                             >
-                            Cadastrar
+                            {form.formState.isSubmitting ? 'Cadastrando...' : 'Cadastrar e Ir para Pagamento'}
                         </Button>
                     </form>
                 </Form>
