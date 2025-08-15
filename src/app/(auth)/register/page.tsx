@@ -97,7 +97,7 @@ export default function RegisterPage() {
                             className="w-full bg-primary text-primary-foreground hover:bg-primary/90 mt-4"
                             disabled={form.formState.isSubmitting}
                             >
-                            {form.formState.isSubmitting ? 'Cadastrando...' : 'Cadastrar e Ir para Pagamento'}
+                            {form.formState.isSubmitting ? 'Cadastrando...' : 'Cadastrar'}
                         </Button>
                     </form>
                 </Form>
