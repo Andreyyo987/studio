@@ -63,7 +63,7 @@ export default function SiteProfessorSergio() {
 
   const handleAuthAction = () => {
     if (user) {
-      window.location.href = kiwifyLink;
+      window.open(kiwifyLink, '_blank');
     } else {
       router.push('/register');
     }
@@ -185,7 +185,7 @@ export default function SiteProfessorSergio() {
                   </div>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => (window.location.href = kiwifyLink)}>
+                <DropdownMenuItem onClick={() => (window.open(kiwifyLink, '_blank'))}>
                   <CreditCard className="mr-2 h-4 w-4" />
                   <span>Pagamento</span>
                 </DropdownMenuItem>

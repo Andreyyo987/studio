@@ -88,7 +88,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setLoading(true);
         try {
             await signInWithEmailAndPassword(auth, email, pass);
-            window.location.href = kiwifyLink;
+            window.open(kiwifyLink, '_blank');
         } catch (error) {
             handleAuthError(error);
         } finally {
@@ -101,7 +101,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setLoading(true);
         try {
             await signInWithPopup(auth, provider);
-            window.location.href = kiwifyLink;
+            window.open(kiwifyLink, '_blank');
         } catch (error) {
             handleAuthError(error);
         } finally {
@@ -115,7 +115,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
             await updateProfile(userCredential.user, { displayName: name });
             setUser(userCredential.user); // Manually update user state
-            window.location.href = kiwifyLink;
+            window.open(kiwifyLink, '_blank');
         } catch (error) {
             handleAuthError(error);
         } finally {
