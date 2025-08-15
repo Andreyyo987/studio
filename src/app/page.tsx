@@ -325,28 +325,57 @@ export default function SiteProfessorSergio() {
       <main className="py-12 px-4 sm:px-6 lg:px-8 space-y-12">
         <section className="text-center py-16 sm:py-24 px-6 bg-card rounded-2xl shadow-lg">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl sm:text-6xl font-extrabold text-card-foreground mb-4 leading-tight">
-              Aprenda Inglês no Seu Ritmo, Onde Estiver
-            </h2>
-            <p className="mt-6 text-lg sm:text-xl max-w-2xl mx-auto text-muted-foreground leading-relaxed">
-              Aulas personalizadas e suporte contínuo via WhatsApp. Invista em você por apenas <span className="font-bold text-foreground">R$130 por mês</span>.
-            </p>
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button
-                className="bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg transform hover:scale-105 transition-transform"
-                onClick={handleAuthAction}
-              >
-                Quero Começar Agora!
-              </Button>
-               <Button
-                variant="outline"
-                className="text-lg px-8 py-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform"
-                onClick={openQuiz}
-              >
-                <BrainCircuit className="mr-2 h-5 w-5" />
-                Testar meu Inglês
-              </Button>
-            </div>
+            {user ? (
+              <>
+                <h2 className="text-4xl sm:text-6xl font-extrabold text-card-foreground mb-4 leading-tight">
+                  Olá, {user.displayName || 'Aluno(a)'}! Vamos continuar?
+                </h2>
+                <p className="mt-6 text-lg sm:text-xl max-w-2xl mx-auto text-muted-foreground leading-relaxed">
+                  Você está a um passo de começar suas aulas. Finalize sua matrícula para ter acesso ao conteúdo exclusivo.
+                </p>
+                <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <Button
+                    className="bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg transform hover:scale-105 transition-transform"
+                    onClick={handleAuthAction}
+                  >
+                    Ir para o Pagamento
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="text-lg px-8 py-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform"
+                    onClick={openQuiz}
+                  >
+                    <BrainCircuit className="mr-2 h-5 w-5" />
+                    Refazer Teste
+                  </Button>
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 className="text-4xl sm:text-6xl font-extrabold text-card-foreground mb-4 leading-tight">
+                  Aprenda Inglês no Seu Ritmo, Onde Estiver
+                </h2>
+                <p className="mt-6 text-lg sm:text-xl max-w-2xl mx-auto text-muted-foreground leading-relaxed">
+                  Aulas personalizadas e suporte contínuo via WhatsApp. Invista em você por apenas <span className="font-bold text-foreground">R$130 por mês</span>.
+                </p>
+                <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                  <Button
+                    className="bg-primary text-primary-foreground text-lg px-8 py-4 rounded-xl hover:bg-primary/90 shadow-lg transform hover:scale-105 transition-transform"
+                    onClick={handleAuthAction}
+                  >
+                    Quero Começar Agora!
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="text-lg px-8 py-4 rounded-xl shadow-lg transform hover:scale-105 transition-transform"
+                    onClick={openQuiz}
+                  >
+                    <BrainCircuit className="mr-2 h-5 w-5" />
+                    Testar meu Inglês
+                  </Button>
+                </div>
+              </>
+            )}
           </div>
         </section>
 
