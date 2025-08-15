@@ -8,7 +8,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
-import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, BrainCircuit, GraduationCap, Heart, Sparkles, User, LogIn, UserPlus, CreditCard, LogOut } from 'lucide-react';
+import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, BrainCircuit, GraduationCap, Heart, Sparkles, User, LogIn, UserPlus, CreditCard, LogOut, ClipboardCheck, UserCheck, Smartphone } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -137,11 +137,7 @@ export default function SiteProfessorSergio() {
   const [quizFinished, setQuizFinished] = useState(false);
 
   const handleAuthAction = () => {
-    if (user) {
       window.open(kiwifyLink, '_blank');
-    } else {
-      router.push('/register');
-    }
   };
 
   const handleNextQuestion = () => {
@@ -235,6 +231,7 @@ export default function SiteProfessorSergio() {
         </h1>
         <nav className="hidden md:flex items-center space-x-6 text-base">
           <a href="#sobre" className="text-muted-foreground hover:text-primary transition-colors">Sobre</a>
+          <a href="#como-funciona" className="text-muted-foreground hover:text-primary transition-colors">Como Funciona</a>
           <a href="#planos" className="text-muted-foreground hover:text-primary transition-colors">Plano</a>
           <a href="#depoimentos" className="text-muted-foreground hover:text-primary transition-colors">Depoimentos</a>
           <a href="#faq" className="text-muted-foreground hover:text-primary transition-colors">FAQ</a>
@@ -303,6 +300,7 @@ export default function SiteProfessorSergio() {
        <div className={`fixed inset-0 bg-background/95 z-40 transform ${menuOpen ? 'translate-x-0' : 'translate-x-full'} transition-transform duration-300 ease-in-out md:hidden`}>
           <div className="flex flex-col items-center justify-center h-full space-y-8 text-foreground text-2xl">
               <a href="#sobre" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Sobre</a>
+              <a href="#como-funciona" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Como Funciona</a>
               <a href="#planos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Plano</a>
               <a href="#depoimentos" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>Depoimentos</a>
               <a href="#faq" className="block text-center hover:text-primary" onClick={() => setMenuOpen(false)}>FAQ</a>
@@ -423,6 +421,36 @@ export default function SiteProfessorSergio() {
                     <Sparkles className="h-6 w-6 text-primary" />
                     <span>Foco em conversação</span>
                 </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Como Funciona */}
+        <section id="como-funciona" className="py-20 px-6 bg-card rounded-2xl shadow-lg">
+          <div className="max-w-5xl mx-auto text-center">
+            <h3 className="text-3xl font-bold text-card-foreground mb-12">Como Funciona?</h3>
+            <div className="grid md:grid-cols-3 gap-8 text-left">
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                <div className="flex items-center justify-center bg-primary text-primary-foreground rounded-full h-16 w-16 mb-6">
+                  <ClipboardCheck className="w-8 h-8" />
+                </div>
+                <h4 className="text-xl font-semibold mb-2 text-card-foreground">1. Faça sua Matrícula</h4>
+                <p className="text-muted-foreground">Clique em qualquer botão de inscrição, realize o pagamento seguro pela Kiwify e garanta sua vaga no curso.</p>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                <div className="flex items-center justify-center bg-primary text-primary-foreground rounded-full h-16 w-16 mb-6">
+                  <UserCheck className="w-8 h-8" />
+                </div>
+                <h4 className="text-xl font-semibold mb-2 text-card-foreground">2. Avaliação Inicial</h4>
+                <p className="text-muted-foreground">Após a confirmação, o Professor Sérgio entrará em contato com você para uma conversa inicial, onde irá avaliar seu nível e entender seus objetivos.</p>
+              </div>
+              <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
+                <div className="flex items-center justify-center bg-primary text-primary-foreground rounded-full h-16 w-16 mb-6">
+                  <Smartphone className="w-8 h-8" />
+                </div>
+                <h4 className="text-xl font-semibold mb-2 text-card-foreground">3. Aulas no WhatsApp</h4>
+                <p className="text-muted-foreground">Pronto! Você começará a receber suas aulas e atividades personalizadas diretamente no seu WhatsApp, com suporte contínuo do professor.</p>
+              </div>
             </div>
           </div>
         </section>
