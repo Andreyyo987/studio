@@ -17,6 +17,8 @@ interface AuthContextType {
     signInWithGoogle: () => Promise<void>;
 }
 
+const kiwifyLink = "https://pay.kiwify.com.br/jYUIzT7";
+
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
@@ -86,7 +88,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setLoading(true);
         try {
             await signInWithEmailAndPassword(auth, email, pass);
-            router.push('/payment');
+            window.location.href = kiwifyLink;
         } catch (error) {
             handleAuthError(error);
         } finally {
@@ -99,7 +101,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setLoading(true);
         try {
             await signInWithPopup(auth, provider);
-            router.push('/payment');
+            window.location.href = kiwifyLink;
         } catch (error) {
             handleAuthError(error);
         } finally {
@@ -113,7 +115,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
             await updateProfile(userCredential.user, { displayName: name });
             setUser(userCredential.user); // Manually update user state
-            router.push('/payment');
+            window.location.href = kiwifyLink;
         } catch (error) {
             handleAuthError(error);
         } finally {

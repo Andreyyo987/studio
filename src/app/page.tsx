@@ -46,6 +46,7 @@ const quizQuestions = [
     },
 ];
 
+const kiwifyLink = "https://pay.kiwify.com.br/jYUIzT7";
 
 export default function SiteProfessorSergio() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -60,11 +61,9 @@ export default function SiteProfessorSergio() {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [quizFinished, setQuizFinished] = useState(false);
 
-  const whatsappLink = "https://wa.me/5541996676177";
-
   const handleAuthAction = () => {
     if (user) {
-      router.push('/payment');
+      window.location.href = kiwifyLink;
     } else {
       router.push('/register');
     }
@@ -186,7 +185,7 @@ export default function SiteProfessorSergio() {
                   </div>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => router.push('/payment')}>
+                <DropdownMenuItem onClick={() => (window.location.href = kiwifyLink)}>
                   <CreditCard className="mr-2 h-4 w-4" />
                   <span>Pagamento</span>
                 </DropdownMenuItem>
