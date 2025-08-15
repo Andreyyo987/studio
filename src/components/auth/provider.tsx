@@ -65,6 +65,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                  title = "Domínio não autorizado";
                  description = "Este domínio não está autorizado para autenticação. Verifique as configurações no Console do Firebase.";
                  break;
+            case 'auth/operation-not-allowed':
+                 title = "Método de Login Desativado";
+                 description = "O login por e-mail e senha não está ativado no Firebase. Por favor, habilite-o no console.";
+                 break;
             case 'auth/configuration-not-found':
                 title = "Erro de Configuração";
                 description = "A configuração do Firebase não foi encontrada. Verifique as chaves no arquivo .env.";
