@@ -47,7 +47,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 break;
             case 'auth/email-already-in-use':
                 title = "E-mail já cadastrado";
-                description = "Este e-mail já está em uso. Tente fazer login ou use outro e-mail.";
+                description = "Este e-mail já está em uso. Por favor, faça login ou use outro e-mail.";
                 break;
             case 'auth/invalid-email':
                 title = "E-mail inválido";
