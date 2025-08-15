@@ -101,7 +101,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setLoading(true);
         try {
             await signInWithPopup(auth, provider);
-            window.open(kiwifyLink, '_blank');
+            router.push('/');
         } catch (error) {
             handleAuthError(error);
         } finally {
