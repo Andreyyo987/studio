@@ -419,7 +419,6 @@ export default function SiteProfessorSergio() {
                 <MessageCircle className="mr-2" /> Assinar o Plano
               </Button>
               <p className="mt-10 text-muted-foreground text-sm">Professor Sérgio © 2024 - Todos os direitos reservados.</p>
-              <p className="mt-4 text-sm font-semibold animate-rgb-text bg-clip-text text-transparent bg-gradient-to-r from-fuchsia-500 via-red-500 to-amber-500 [background-size:200%_auto]">Desenvolvido por Andrey</p>
           </div>
       </footer>
     </div>

@@ -3,7 +3,7 @@
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
 import { onAuthStateChanged, signOut as firebaseSignout, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, User, type Auth } from 'firebase/auth';
-import { getFirebaseInstances } from '@/lib/firebase';
+import { auth as firebaseAuth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 import { useToast } from "@/hooks/use-toast";
 
@@ -28,10 +28,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     
     useEffect(() => {
         try {
-            const { auth: authInstance } = getFirebaseInstances();
-            setAuth(authInstance);
+            setAuth(firebaseAuth);
 
-            const unsubscribe = onAuthStateChanged(authInstance, (user) => {
+            const unsubscribe = onAuthStateChanged(firebaseAuth, (user) => {
                 setUser(user);
                 setLoading(false);
             });
