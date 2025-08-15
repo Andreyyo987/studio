@@ -3,7 +3,7 @@
 
 import { createContext, useState, useEffect, ReactNode } from 'react';
 import { onAuthStateChanged, signOut as firebaseSignout, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, User, type Auth } from 'firebase/auth';
-import { auth as firebaseAuth } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
 import { useToast } from "@/hooks/use-toast";
 
@@ -22,33 +22,17 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const [user, setUser] = useState<User | null>(null);
     const [loading, setLoading] = useState(true);
-    const [auth, setAuth] = useState<Auth | null>(null);
     const router = useRouter();
     const { toast } = useToast();
     
     useEffect(() => {
-        try {
-            setAuth(firebaseAuth);
-
-            const unsubscribe = onAuthStateChanged(firebaseAuth, (user) => {
-                setUser(user);
-                setLoading(false);
-            });
-            
-            return () => unsubscribe();
-        } catch (error: any) {
-             console.error("Firebase initialization error:", error.message);
-             // Exibe um toast de erro se a configuração do .env estiver faltando
-             if (error.message.includes("Firebase config is missing")) {
-                toast({
-                    title: "Erro de Configuração",
-                    description: "A configuração do Firebase não foi encontrada. Verifique as chaves no arquivo .env.",
-                    variant: "destructive",
-                });
-             }
-             setLoading(false);
-        }
-    }, [toast]);
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            setUser(user);
+            setLoading(false);
+        });
+        
+        return () => unsubscribe();
+    }, []);
 
     const handleAuthError = (error: any) => {
         console.error("Firebase Auth Error:", error.code, error.message);
@@ -77,6 +61,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                 title = "Login cancelado";
                 description = "A janela de login com o Google foi fechada antes da conclusão.";
                 break;
+            case 'auth/unauthorized-domain':
+                 title = "Domínio não autorizado";
+                 description = "Este domínio não está autorizado para autenticação. Verifique as configurações no Console do Firebase.";
+                 break;
             case 'auth/configuration-not-found':
                 title = "Erro de Configuração";
                 description = "A configuração do Firebase não foi encontrada. Verifique as chaves no arquivo .env.";
@@ -104,7 +92,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
     
     const signInWithGoogle = async () => {
-        if (!auth) return;
+        if (!auth) {
+            toast({
+                title: "Erro de Configuração",
+                description: "A configuração do Firebase não está disponível.",
+                variant: "destructive",
+            });
+            return;
+        }
         const provider = new GoogleAuthProvider();
         setLoading(true);
         try {
