@@ -417,12 +417,12 @@ export default function SiteProfessorSergio() {
           <div className="max-w-4xl mx-auto text-center">
             <h3 className="text-3xl font-bold text-card-foreground mb-4">Sobre o Professor Sérgio</h3>
             <p className="text-muted-foreground mb-4 leading-relaxed max-w-3xl mx-auto">
-              Com mais de 5 anos de experiência e uma verdadeira paixão por ensinar, o Professor Sérgio já ajudou dezenas de alunos a alcançarem a tão sonhada fluência. Sua abordagem vai além da gramática: ele busca entender as dificuldades individuais de cada um, criando um ambiente seguro e motivador para que você perca o medo de falar inglês. Acredita que a chave para o sucesso é a prática constante e o suporte humanizado, e é exatamente isso que ele oferece.
+              Com mais de 30 anos de experiência e uma verdadeira paixão por ensinar, o Professor Sérgio já ajudou dezenas de alunos a alcançarem a tão sonhada fluência. Sua abordagem vai além da gramática: ele busca entender as dificuldades individuais de cada um, criando um ambiente seguro e motivador para que você perca o medo de falar inglês. Acredita que a chave para o sucesso é a prática constante e o suporte humanizado, e é exatamente isso que ele oferece.
             </p>
             <div className="flex flex-wrap justify-center gap-6 text-muted-foreground mt-8">
                 <div className="flex items-center space-x-2">
                     <GraduationCap className="h-6 w-6 text-primary" />
-                    <span>+5 anos de experiência</span>
+                    <span>+30 anos de experiência</span>
                 </div>
                  <div className="flex items-center space-x-2">
                     <Heart className="h-6 w-6 text-primary" />
