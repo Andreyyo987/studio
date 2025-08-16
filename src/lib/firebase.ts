@@ -1,6 +1,7 @@
 
 import { initializeApp, getApps, getApp, type FirebaseOptions, type FirebaseApp } from "firebase/app";
 import { getAuth, type Auth } from "firebase/auth";
+import { getFirestore, type Firestore } from "firebase/firestore";
 
 const firebaseConfig: FirebaseOptions = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -25,6 +26,7 @@ if (!getApps().length) {
     app = getApp();
 }
 
-const auth = getAuth(app!);
+const auth: Auth = getAuth(app!);
+const db: Firestore = getFirestore(app!);
 
-export { app, auth };
+export { app, auth, db };

@@ -8,7 +8,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
-import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, BrainCircuit, GraduationCap, Heart, Sparkles, User, LogIn, UserPlus, CreditCard, LogOut, ClipboardCheck, UserCheck, Smartphone } from 'lucide-react';
+import { Star, MessageCircle, Menu, X, BookOpen, Target, MessageSquare, BrainCircuit, GraduationCap, Heart, Sparkles, User, LogIn, UserPlus, CreditCard, LogOut, ClipboardCheck, UserCheck, Smartphone, Shield } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -122,6 +122,7 @@ const quizQuestions = [
 ];
 
 const kiwifyLink = "https://pay.kiwify.com.br/jYUIzT7";
+const ADMIN_EMAIL = 'goodmshark@gmail.com';
 
 export default function SiteProfessorSergio() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -257,6 +258,12 @@ export default function SiteProfessorSergio() {
                   </div>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
+                 {user.email === ADMIN_EMAIL && (
+                    <DropdownMenuItem onClick={() => router.push('/admin')}>
+                        <Shield className="mr-2 h-4 w-4" />
+                        <span>Admin</span>
+                    </DropdownMenuItem>
+                 )}
                 <DropdownMenuItem onClick={() => (window.open(kiwifyLink, '_blank'))}>
                   <CreditCard className="mr-2 h-4 w-4" />
                   <span>Pagamento</span>
