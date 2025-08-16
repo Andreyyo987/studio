@@ -127,7 +127,7 @@ const ADMIN_EMAIL = 'goodmshark@gmail.com';
 export default function SiteProfessorSergio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { toast } = useToast();
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, signOut, signIn } = useAuth();
   const router = useRouter();
   
   // Quiz State
@@ -139,7 +139,7 @@ export default function SiteProfessorSergio() {
 
   const handleAuthAction = () => {
     if (user) {
-        router.push('/payment');
+       window.open(kiwifyLink, '_blank');
     } else {
         router.push('/login');
     }
@@ -268,7 +268,7 @@ export default function SiteProfessorSergio() {
                         <span>Admin</span>
                     </DropdownMenuItem>
                  )}
-                <DropdownMenuItem onClick={() => router.push('/payment')}>
+                <DropdownMenuItem onClick={() => window.open(kiwifyLink, '_blank')}>
                   <CreditCard className="mr-2 h-4 w-4" />
                   <span>Pagamento</span>
                 </DropdownMenuItem>
