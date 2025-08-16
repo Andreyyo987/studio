@@ -138,7 +138,11 @@ export default function SiteProfessorSergio() {
   const [quizFinished, setQuizFinished] = useState(false);
 
   const handleAuthAction = () => {
-      window.open(kiwifyLink, '_blank');
+    if (user) {
+        window.open(kiwifyLink, '_blank');
+    } else {
+        router.push('/login');
+    }
   };
 
   const handleNextQuestion = () => {
@@ -264,7 +268,7 @@ export default function SiteProfessorSergio() {
                         <span>Admin</span>
                     </DropdownMenuItem>
                  )}
-                <DropdownMenuItem onClick={() => (window.open(kiwifyLink, '_blank'))}>
+                <DropdownMenuItem onClick={() => window.open(kiwifyLink, '_blank')}>
                   <CreditCard className="mr-2 h-4 w-4" />
                   <span>Pagamento</span>
                 </DropdownMenuItem>
@@ -442,7 +446,7 @@ export default function SiteProfessorSergio() {
                   <ClipboardCheck className="w-8 h-8" />
                 </div>
                 <h4 className="text-xl font-semibold mb-2 text-card-foreground">1. Faça sua Matrícula</h4>
-                <p className="text-muted-foreground">Clique em qualquer botão de inscrição, realize o pagamento seguro pela Kiwify e garanta sua vaga no curso.</p>
+                <p className="text-muted-foreground">Clique em qualquer botão de inscrição, realize o pagamento seguro e garanta sua vaga no curso.</p>
               </div>
               <div className="flex flex-col items-center text-center p-6 bg-secondary rounded-lg">
                 <div className="flex items-center justify-center bg-primary text-primary-foreground rounded-full h-16 w-16 mb-6">
